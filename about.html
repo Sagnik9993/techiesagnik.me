@@ -1,266 +1,294 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <link rel="icon" type="image/jpeg" href="/favicon.jpg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techie Sagnik | Developer & System Optimizer</title>
+<link rel="icon" type="image/jpeg" href="/favicon.jpg">
 <link rel="apple-touch-icon" href="/favicon.jpg">
+<meta name="description" content="Official profile of Techie Sagnik (Sagnik Dey): web developer, Windows optimization specialist, and digital creator.">
+<meta name="theme-color" content="#07090f">
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Techie Sagnik | Developer & System Optimizer</title>  <link rel="icon" type="image/jpeg" href="/favicon.jpg">
-<link rel="apple-touch-icon" href="/favicon.jpg">
-    <meta name="description" content="Official profile of Techie Sagnik (Sagnik Dey) — Web developer, Windows optimization specialist, and digital creator.">
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Techie Sagnik (Sagnik Dey)">
-    <meta property="og:description" content="Web developer, system optimizer, and digital creator specializing in zero-bloat architecture.">
-    <meta property="og:image" content="https://techiesagnik.me/sagnik.jpeg">
-    <meta property="og:url" content="https://techiesagnik.me">
-    <meta property="og:type" content="profile">
+<meta property="og:title" content="Techie Sagnik (Sagnik Dey)">
+<meta property="og:description" content="Web developer, system optimizer, and digital creator specializing in zero-bloat architecture.">
+<meta property="og:image" content="https://techiesagnik.me/sagnik.jpeg">
+<meta property="og:url" content="https://techiesagnik.me">
+<meta property="og:type" content="profile">
 
-    <!-- JSON-LD Schema Markup for Google Knowledge Panel Integration -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Sagnik Dey",
-      "alternateName": ["Techie Sagnik", "Sagnik9993"],
-      "description": "Content creator, web developer, and Windows optimization enthusiast.",
-      "url": "https://techiesagnik.me",
-      "image": "https://techiesagnik.me/sagnik.jpeg",
-      "birthDate": "2012-04-25",
-      "jobTitle": "Tech Creator & Web Developer",
-      "alumniOf": {
-        "@type": "EducationalOrganization",
-        "name": "St. James' School Binnaguri"
-      },
-      "knowsAbout": [
-        "Windows Optimization",
-        "Web Development",
-        "PC Diagnostics",
-        "Video Editing"
-      ],
-      "sameAs": [
-        "https://youtube.com/@techiesagnik",
-        "https://github.com/Sagnik9993",
-        "https://durganagarcheckpointers.github.io",
-        "https://sonusirtution.github.io",
-        "https://reddit.com/user/Personalityok4586",
-        "https://discord.com/users/Sagnik9993"
-      ]
-    }
-    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sagnik Dey",
+  "alternateName": ["Techie Sagnik", "Sagnik9993"],
+  "description": "Content creator, web developer, and Windows optimization enthusiast.",
+  "url": "https://techiesagnik.me",
+  "image": "https://techiesagnik.me/sagnik.jpeg",
+  "jobTitle": "Tech Creator & Web Developer",
+  "knowsAbout": ["Windows Optimization", "Web Development", "PC Diagnostics", "Video Editing"],
+  "sameAs": [
+    "https://youtube.com/@techiesagnik",
+    "https://github.com/Sagnik9993",
+    "https://www.linkedin.com/in/techiesagnik",
+    "https://dev.to/techiesagnik",
+    "https://durganagarcheckpointers.github.io",
+    "https://sonusirtution.github.io",
+    "https://reddit.com/user/Personalityok4586",
+    "https://discord.com/users/Sagnik9993"
+  ]
+}
+</script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 
-    <style>
-        :root {
-            --bg-color: #202124;
-            --card-bg: #303134;
-            --text-primary: #e8eaed;
-            --text-secondary: #9aa0a6;
-            --accent-blue: #8ab4f8;
-            --border-color: #5f6368;
-        }
+<style>
+:root{
+  --ink:#07090f; --panel:#0e1220; --panel-2:#131a2e; --line:#1f2a47;
+  --text:#e7ecf7; --muted:#8d98b5; --cyan:#38e1ff; --violet:#8b5cf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark}
+body{
+  background:var(--ink); color:var(--text);
+  font-family:'Manrope',system-ui,-apple-system,sans-serif;
+  line-height:1.6; min-height:100vh; padding:48px 16px 64px;
+  display:flex; justify-content:center; position:relative; overflow-x:hidden;
+}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+/* background graphics */
+.bg{position:fixed; inset:0; z-index:0; pointer-events:none}
+.bg svg{width:100%; height:100%}
+.orb{animation:drift 18s ease-in-out infinite alternate}
+.orb.b{animation-duration:23s; animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(40px,30px)}}
+.scan{animation:scan 9s linear infinite}
+@keyframes scan{from{transform:translateY(-10%)}to{transform:translateY(110%)}}
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-            display: flex;
-            justify-content: center;
-            padding: 40px 16px;
-            min-height: 100vh;
-            line-height: 1.5;
-        }
+.panel{
+  position:relative; z-index:1; width:100%; max-width:720px;
+  background:linear-gradient(180deg,rgba(19,26,46,.92),rgba(14,18,32,.94));
+  border:1px solid var(--line); border-radius:20px; overflow:hidden;
+  box-shadow:0 0 0 1px rgba(56,225,255,.06),0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(139,92,246,.12);
+  backdrop-filter:blur(8px);
+}
 
-        .knowledge-panel {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            width: 100%;
-            max-width: 650px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-            animation: fadeIn 0.6s ease-out;
-        }
+/* hero */
+.hero{
+  position:relative; display:flex; align-items:center; gap:28px;
+  padding:36px 32px; border-bottom:1px solid var(--line); overflow:hidden;
+}
+.hero-art{position:absolute; inset:0; opacity:.5; pointer-events:none}
+.avatar{
+  position:relative; flex:none; width:128px; height:128px; border-radius:50%; padding:3px;
+  background:conic-gradient(from 0deg,var(--cyan),var(--violet),var(--cyan));
+  animation:spin 8s linear infinite;
+}
+.avatar img{
+  display:block; width:100%; height:100%; border-radius:50%; object-fit:cover;
+  border:4px solid var(--panel); animation:spin 8s linear infinite reverse;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-text{position:relative}
+h1{
+  font-family:'Sora',sans-serif; font-weight:800; font-size:clamp(28px,5vw,38px);
+  letter-spacing:-.02em; line-height:1.1;
+  background:linear-gradient(90deg,#fff,var(--cyan) 60%,var(--violet));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.verified{
+  display:inline-block; width:22px; height:22px; vertical-align:middle; margin-left:6px;
+  -webkit-text-fill-color:initial;
+}
+.tagline{color:var(--muted); margin-top:8px; font-size:15px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.chip{
+  font-size:12px; font-weight:500; padding:4px 12px; border-radius:999px;
+  border:1px solid var(--line); background:rgba(56,225,255,.06); color:var(--cyan);
+}
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+.content{padding:32px}
+.about p{color:#c3cbe0; margin-bottom:14px; max-width:68ch}
 
-        .panel-header {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            padding: 24px;
-            border-bottom: 1px solid var(--border-color);
-        }
+.stats{
+  display:grid; grid-template-columns:auto 1fr; gap:12px 28px; margin:24px 0 8px;
+  padding:20px; border-radius:14px; background:var(--panel-2); border:1px solid var(--line);
+  font-size:14px;
+}
+.stats dt{font-weight:700}
+.stats dd{color:var(--muted)}
 
-        .profile-img {
-            width: 120px;
-            height: 120px;
-            border-radius: 8px;
-            object-fit: cover;
-            border: 1px solid var(--border-color);
-        }
+h2{
+  font-family:'Sora',sans-serif; font-weight:700; font-size:18px;
+  margin:36px 0 16px; display:flex; align-items:center; gap:12px;
+}
+h2::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent)}
 
-        .header-text h1 {
-            font-size: 24px;
-            font-weight: 500;
-            margin-bottom: 4px;
-            color: #ffffff;
-        }
+.links{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px}
+.link{
+  --brand:#fff;
+  display:flex; align-items:center; gap:14px; padding:14px 16px;
+  background:var(--panel-2); border:1px solid var(--line); border-radius:12px;
+  color:var(--text); text-decoration:none; font-weight:500; font-size:15px;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.link:hover,.link:focus-visible{
+  border-color:var(--brand); box-shadow:0 0 22px -6px var(--brand); transform:translateY(-2px); outline:none;
+}
+.ico{
+  flex:none; width:26px; height:26px; background:var(--brand);
+  -webkit-mask:var(--src) center/contain no-repeat; mask:var(--src) center/contain no-repeat;
+}
+.i-yt{--brand:#ff3b3b; --src:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/youtube.svg)}
+.i-gh{--brand:#e7ecf7; --src:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/github.svg)}
+.i-li{--brand:#2d9cdb; --src:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/linkedin.svg)}
+.i-dv{--brand:#c9d1e6; --src:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/devdotto.svg)}
+.i-rd{--brand:#ff5700; --src:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/reddit.svg)}
+.i-dc{--brand:#7289ff; --src:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/discord.svg)}
+.i-wa{--brand:#25d366; --src:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/whatsapp.svg)}
+.i-web{--brand:var(--cyan); --src:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 9h-3a15 15 0 00-1.2-5.2A8 8 0 0118.9 11zM12 4c.8 1 1.6 3 1.9 7h-3.8C10.4 7 11.2 5 12 4zM4.6 13h3a15 15 0 001.2 5.200A8 8 0 014.6 13zm3-2h-3a8 8 0 014.2-5.200A15 15 0 007.6 11zM12 20c-.8-1-1.6-3-1.9-7h3.800c-.3 4-1.1 6-1.9 7zm2.200-.8A15 15 0 0015.400 13h3a8 8 0 01-4.2 6.200z'/%3E%3C/svg%3E")}
+.i-cpl{--brand:#8b5cf6; --src:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v2h3v3a4 4 0 01-4 4h-.3A5 5 0 0113 14.9V17h3v2H8v-2h3v-2.100A5 5 0 018.3 12H8a4 4 0 01-4-4V5h3V3zm-1 4v1a2 2 0 001.1 1.8A8 8 0 017 7H6zm12 0h-1a8 8 0 01-.1 2.8A2 2 0 0018 8V7z'/%3E%3C/svg%3E")}
 
-        .header-text p {
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
+/* contact gate */
+.gate{
+  grid-column:1/-1; padding:18px; border-radius:12px; border:1px dashed var(--line);
+  background:rgba(37,211,102,.04);
+}
+.gate p{color:var(--muted); font-size:14px; margin-bottom:12px}
+.gate .link{--brand:#25d366}
+#wa-link[hidden]{display:none}
+.gate-msg{font-size:13px; color:#ff8a8a; margin-top:8px; min-height:1em}
 
-        .panel-content {
-            padding: 24px;
-        }
+footer{margin-top:36px; color:var(--muted); font-size:13px; text-align:center}
 
-        .about-section {
-            font-size: 15px;
-            color: var(--text-primary);
-            margin-bottom: 24px;
-        }
-
-        .about-section p {
-            margin-bottom: 12px;
-        }
-
-        .details-grid {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 12px 24px;
-            font-size: 14px;
-            margin-bottom: 28px;
-        }
-
-        .detail-label {
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .detail-value {
-            color: var(--text-secondary);
-        }
-
-        .section-title {
-            font-size: 18px;
-            font-weight: 500;
-            margin-bottom: 16px;
-            color: #ffffff;
-            border-top: 1px solid var(--border-color);
-            padding-top: 24px;
-        }
-
-        .links-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-        }
-
-        .social-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            color: var(--accent-blue);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: background 0.2s ease;
-        }
-
-        .social-link:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .verification-badge {
-            display: inline-block;
-            background: #1e8e3e;
-            color: white;
-            font-size: 10px;
-            padding: 2px 6px;
-            border-radius: 4px;
-            margin-left: 8px;
-            vertical-align: middle;
-        }
-
-        @media (max-width: 500px) {
-            .panel-header {
-                flex-direction: column;
-                text-align: center;
-            }
-            .details-grid {
-                grid-template-columns: 1fr;
-                gap: 4px;
-            }
-            .detail-label {
-                margin-top: 8px;
-            }
-        }
-    </style>
+@media (max-width:560px){
+  .hero{flex-direction:column; text-align:center; padding:28px 20px}
+  .chips{justify-content:center}
+  .content{padding:24px 20px}
+  .stats{grid-template-columns:1fr; gap:2px}
+  .stats dt{margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+}
+</style>
 </head>
 <body>
 
-    <div class="knowledge-panel">
-        <div class="panel-header">
-            <img src="https://techiesagnik.me/sagnik.jpeg" alt="Sagnik Dey" class="profile-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiM1ZjYzNjgiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC1zaXplPSI0MCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlREPC90ZXh0Pjwvc3ZnPg=='">
-            <div class="header-text">
-                <h1>Sagnik Dey <span class="verification-badge">✔</span></h1>
-                <p>Tech Creator & Web Developer • Known as Techie Sagnik</p>
-            </div>
-        </div>
+<div class="bg" aria-hidden="true">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+        <path d="M48 0H0V48" fill="none" stroke="#1a2440" stroke-width="1"/>
+      </pattern>
+      <radialGradient id="g1"><stop offset="0" stop-color="#38e1ff" stop-opacity=".35"/><stop offset="1" stop-color="#38e1ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="g2"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".4"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38e1ff" stop-opacity="0"/><stop offset=".5" stop-color="#38e1ff" stop-opacity=".12"/><stop offset="1" stop-color="#38e1ff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1200" height="800" fill="url(#grid)"/>
+    <circle class="orb" cx="180" cy="160" r="320" fill="url(#g1)"/>
+    <circle class="orb b" cx="1040" cy="660" r="360" fill="url(#g2)"/>
+    <g fill="none" stroke="#38e1ff" stroke-opacity=".25" stroke-width="1.5">
+      <path d="M0 300H140L190 350H330"/><path d="M1200 220H1070L1020 170H900"/>
+      <path d="M0 620H90L140 570H260"/><path d="M1200 520H1100L1050 570H940"/>
+    </g>
+    <g fill="#38e1ff" fill-opacity=".6">
+      <circle cx="330" cy="350" r="4"/><circle cx="900" cy="170" r="4"/>
+      <circle cx="260" cy="570" r="4"/><circle cx="940" cy="570" r="4"/>
+    </g>
+    <rect class="scan" x="0" y="0" width="1200" height="160" fill="url(#sc)"/>
+  </svg>
+</div>
 
-        <div class="panel-content">
-            <div class="about-section">
-                <p>Sagnik Dey is a web developer, system optimization specialist, and digital creator. Specializing in zero-bloat vanilla frontends and deep Windows telemetry profiling, he focuses on maximizing hardware and software performance without reliance on third-party tools.</p>
-                <p>His engineering approach bridges the gap between hardware diagnostics and modern responsive web architecture, paired with high-cadence cinematic video production for digital platforms.</p>
-            </div>
+<main class="panel">
+  <header class="hero">
+    <svg class="hero-art" viewBox="0 0 720 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#8b5cf6" stroke-opacity=".5">
+        <circle cx="660" cy="40" r="90"/><circle cx="660" cy="40" r="60"/><circle cx="660" cy="40" r="30"/>
+      </g>
+      <g fill="#38e1ff" fill-opacity=".35" font-family="monospace" font-size="12">
+        <text x="470" y="170">sfc /scannow</text><text x="520" y="192">cleanmgr</text><text x="430" y="206">ipconfig /flushdns</text>
+      </g>
+    </svg>
+    <div class="avatar">
+      <img src="https://techiesagnik.me/sagnik.jpeg" alt="Sagnik Dey"
+        onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiMxMzFhMmUiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzM4ZTFmZiIgZm9udC1zaXplPSI0MCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlREPC90ZXh0Pjwvc3ZnPg=='">
+    </div>
+    <div class="hero-text">
+      <h1>Sagnik Dey<svg class="verified" viewBox="0 0 24 24" aria-label="Verified"><circle cx="12" cy="12" r="11" fill="#38e1ff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#07090f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+      <p class="tagline">Tech Creator & Web Developer, known as Techie Sagnik</p>
+      <div class="chips"><span class="chip">Windows optimization</span><span class="chip">Web development</span><span class="chip">Video editing</span></div>
+    </div>
+  </header>
 
-            <div class="details-grid">
-                <span class="detail-label">Born</span>
-                <span class="detail-value">April 25, 2012 (Age 14)</span>
-                
-                <span class="detail-label">Education</span>
-                <span class="detail-value">St. James' School Binnaguri</span>
-                
-                <span class="detail-label">Proficiencies</span>
-                <span class="detail-value">Web Architecture, Registry Configuration, Perfmon Analysis, Multi-track Video Editing</span>
-            </div>
+  <div class="content">
+    <section class="about">
+      <p>Sagnik Dey is a web developer, system optimization specialist, and digital creator. He builds zero-bloat vanilla frontends and profiles Windows telemetry to get the most out of hardware and software without third-party tools.</p>
+      <p>His work connects hardware diagnostics with responsive web design, alongside fast-paced cinematic video edits for digital platforms.</p>
+    </section>
 
-            <h2 class="section-title">Verified Platforms & Profiles</h2>
-            <div class="links-grid" style="margin-bottom: 24px;">
-                <a href="https://youtube.com/@techiesagnik" target="_blank" rel="noopener" class="social-link">▶ YouTube</a>
-                <a href="https://github.com/Sagnik9993" target="_blank" rel="noopener" class="social-link">⌘ GitHub</a>
-                <a href="https://reddit.com/user/Personalityok4586" target="_blank" rel="noopener" class="social-link">👾 Reddit</a>
-                <a href="https://discord.com/users/Sagnik9993" target="_blank" rel="noopener" class="social-link">💬 Discord</a>
-            </div>
+    <dl class="stats">
+      <dt>Proficiencies</dt>
+      <dd>Web architecture, registry configuration, Perfmon analysis, multi-track video editing</dd>
+    </dl>
 
-            <h2 class="section-title">Infrastructure & Projects</h2>
-            <div class="links-grid">
-                <a href="https://techiesagnik.me" class="social-link">🌐 techiesagnik.me (Root)</a>
-                <a href="https://durganagarcheckpointers.github.io" target="_blank" rel="noopener" class="social-link">🌐 Checkpost Premier League(CPL)</a>
-               
-                <a href="https://wa.me/+917477311737" target="_blank" rel="noopener" class="social-link" onclick="alert('Cloudflare Turnstile Verification Required (0x4AAAAAAF6-hPjb0exiTTYx) to proceed to WhatsApp.')">📱 WhatsApp Contact</a>
-            </div>
-        </div>
+    <h2>Profiles</h2>
+    <div class="links">
+      <a class="link" href="https://youtube.com/@techiesagnik" target="_blank" rel="noopener"><span class="ico i-yt"></span>YouTube</a>
+      <a class="link" href="https://github.com/Sagnik9993" target="_blank" rel="noopener"><span class="ico i-gh"></span>GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/techiesagnik" target="_blank" rel="noopener"><span class="ico i-li"></span>LinkedIn</a>
+      <a class="link" href="https://dev.to/techiesagnik" target="_blank" rel="noopener"><span class="ico i-dv"></span>DEV Community</a>
+      <a class="link" href="https://reddit.com/user/Personalityok4586" target="_blank" rel="noopener"><span class="ico i-rd"></span>Reddit</a>
+      <a class="link" href="https://discord.com/users/Sagnik9993" target="_blank" rel="noopener"><span class="ico i-dc"></span>Discord</a>
     </div>
 
+    <h2>Projects and contact</h2>
+    <div class="links">
+      <a class="link" href="https://techiesagnik.me"><span class="ico i-web"></span>techiesagnik.me</a>
+      <a class="link" href="https://durganagarcheckpointers.github.io" target="_blank" rel="noopener"><span class="ico i-cpl"></span>Checkpost Premier League</a>
+
+      <div class="gate">
+        <p>Complete the quick check below to show the WhatsApp contact button.</p>
+        <div id="turnstile-box"></div>
+        <a id="wa-link" class="link" href="#" target="_blank" rel="noopener" hidden><span class="ico i-wa"></span>Message on WhatsApp</a>
+        <div class="gate-msg" id="gate-msg" role="status"></div>
+      </div>
+    </div>
+
+    <footer>&copy; 2026 Techie Sagnik</footer>
+  </div>
+</main>
+
+<script>
+/* Cloudflare Turnstile: real widget. The site key must be registered for techiesagnik.me
+   in the Cloudflare dashboard (Turnstile > your widget > Hostname Management). */
+var TURNSTILE_SITE_KEY = '0x4AAAAAAF6-hPjb0exiTTYx';
+
+/* Number is assembled only after the check passes, so it is not sitting in the page as plain text. */
+function waUrl(){ return 'https://wa.me/' + ['+91','74773','11737'].join(''); }
+
+function initTurnstile(){
+  var msg = document.getElementById('gate-msg');
+  if (!window.turnstile){ setTimeout(initTurnstile, 300); return; }
+  window.turnstile.render('#turnstile-box', {
+    sitekey: TURNSTILE_SITE_KEY,
+    theme: 'dark',
+    callback: function(){
+      var a = document.getElementById('wa-link');
+      a.href = waUrl();
+      a.hidden = false;
+      msg.textContent = '';
+    },
+    'error-callback': function(){ msg.textContent = 'Verification failed to load. Refresh the page and try again.'; },
+    'expired-callback': function(){
+      document.getElementById('wa-link').hidden = true;
+      msg.textContent = 'Verification expired. Please complete the check again.';
+    }
+  });
+}
+window.addEventListener('load', initTurnstile);
+</script>
 </body>
 </html>
