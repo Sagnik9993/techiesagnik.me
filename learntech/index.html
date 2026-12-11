@@ -3,11 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        <link rel="icon" type="image/jpeg" href="/favicon.jpg">
-<link rel="apple-touch-icon" href="/favicon.jpg">
-
-        TechLearn Arena | 1,050 Ranked Achievements, Elo & Interactive Tech Mastery</title>
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg">
+    <link rel="apple-touch-icon" href="/favicon.jpg">
+    <title>TechLearn Arena | 1,050 Ranked Achievements, Elo &amp; Interactive Tech Mastery</title>
     <meta name="description" content="Technical mastery platform by Techie Sagnik (Sagnik Dey). 1,050 progressive achievements, live Elo ranking, global leaderboard, Google cloud save, 2-heart daily challenges, and speed quizzes.">
     <meta name="author" content="Sagnik Dey">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -402,7 +400,7 @@
                 </a>
             </div>
             <div class="nav-actions">
-                <button class="btn-drawer-toggle" onclick="toggleSidepanel(true)" title="Open Achievements & Profile">🏆 Achievements <span class="badge-counter-pill" id="header-ach-pill">0</span> ☰</button>
+                <button class="btn-drawer-toggle" onclick="toggleSidepanel(true)" title="Open Achievements &amp; Profile">🏆 Achievements <span class="badge-counter-pill" id="header-ach-pill">0</span> ☰</button>
                 <a href="../about.html" class="btn-action">About</a>
                 <button class="sfx-toggle" id="sfx-btn">SFX: ON</button>
                 <a href="https://www.youtube.com/channel/UC7iDb0g7a62P5tcSEwZeAFA?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-subscribe">Subscribe ➔</a>
@@ -708,11 +706,12 @@
                 });
             } else {
                 setCloud('Cloud unavailable. Progress is saved on this device.', 'err');
-                renderLeaderboard(null);
+                renderLeaderboard(null, 'Cloud unavailable right now.');
             }
         } catch (e) {
             console.warn('Cloud init failed', e);
             setCloud('Cloud unavailable. Progress is saved on this device.', 'err');
+            renderLeaderboard(null, 'Cloud unavailable right now.');
         }
 
         $('btn-login-google').addEventListener('click', async () => {
@@ -774,16 +773,25 @@
             syncTimer = setTimeout(doSync, 1200);
             return Promise.resolve();
         }
+
         async function doSync() {
-            if (!currentUser || !db) return;
-            const uid = currentUser.uid;
+            const activeUser = (auth && auth.currentUser) || currentUser;
+            if (!activeUser || !db) return;
+            const uid = activeUser.uid;
             try {
-                await db.ref('users/' + uid).set(JSON.parse(JSON.stringify(userState)));
-                const lbRef = db.ref('leaderboard/' + uid);
+                const payload = JSON.parse(JSON.stringify(userState));
+                await db.ref('users/' + uid).set(payload);
+                const lbEntryRef = db.ref('leaderboard/' + uid);
                 if (userState.leaderboardOptIn) {
-                    await lbRef.set({ name: shortName(), elo: Math.max(0, Math.round(userState.elo)), tier: userState.tier, solved: userState.solved | 0, t: firebase.database.ServerValue.TIMESTAMP });
+                    await lbEntryRef.set({
+                        name: shortName(),
+                        elo: Math.max(0, Math.round(Number(userState.elo) || 0)),
+                        tier: String(userState.tier || 'Byte Rookie'),
+                        solved: Math.max(0, Math.round(Number(userState.solved) || 0)),
+                        t: firebase.database.ServerValue.TIMESTAMP
+                    });
                 } else {
-                    await lbRef.remove();
+                    await lbEntryRef.remove();
                 }
                 setCloud('Cloud synced ✓', 'ok');
             } catch (e) {
@@ -800,22 +808,49 @@
         });
 
         function startLeaderboardListener() {
-            db.ref('leaderboard').orderByChild('elo').limitToLast(10).on('value', (snap) => {
+            if (!db) {
+                renderLeaderboard(null, 'Database not initialized.');
+                return;
+            }
+            const lbRef = db.ref('leaderboard').orderByChild('elo').limitToLast(10);
+            lbRef.on('value', (snap) => {
                 const rows = [];
                 snap.forEach((c) => {
                     const v = c.val();
-                    if (v && typeof v.elo === 'number') rows.push({ uid: c.key, name: String(v.name || 'Engineer'), elo: v.elo, tier: String(v.tier || ''), solved: v.solved | 0 });
+                    if (v && typeof v.elo === 'number') {
+                        rows.push({
+                            uid: c.key,
+                            name: String(v.name || 'Engineer'),
+                            elo: Math.max(0, Math.round(v.elo)),
+                            tier: String(v.tier || 'Byte Rookie'),
+                            solved: Number(v.solved) || 0
+                        });
+                    }
                 });
                 rows.sort((a, b) => b.elo - a.elo);
                 renderLeaderboard(rows);
-            }, (err) => { console.warn('Leaderboard read failed', err); renderLeaderboard(null); });
+            }, (err) => {
+                console.warn('Leaderboard read failed', err);
+                const code = (err && err.code) || '';
+                if (code === 'PERMISSION_DENIED' || /index/i.test((err && err.message) || '')) {
+                    renderLeaderboard(null, 'Leaderboard blocked: ensure ".read": true and ".indexOn": ["elo"] on /leaderboard in Firebase rules.');
+                } else {
+                    renderLeaderboard(null, 'Leaderboard unavailable right now.');
+                }
+            });
         }
 
-        function renderLeaderboard(rows) {
+        function renderLeaderboard(rows, customErrorMsg) {
             const list = $('lb-list');
+            if (!list) return;
             list.innerHTML = '';
-            const msg = (t) => { const li = document.createElement('li'); li.className = 'lb-empty'; li.textContent = t; list.appendChild(li); };
-            if (rows === null) return msg('Leaderboard unavailable right now.');
+            const msg = (t) => {
+                const li = document.createElement('li');
+                li.className = 'lb-empty';
+                li.textContent = t;
+                list.appendChild(li);
+            };
+            if (rows === null) return msg(customErrorMsg || 'Leaderboard unavailable right now.');
             if (!rows.length) return msg('No one is on the board yet. Be the first!');
             const medals = ['🥇', '🥈', '🥉'];
             rows.forEach((r, i) => {
@@ -823,7 +858,7 @@
                 li.className = 'lb-row' + (currentUser && r.uid === currentUser.uid ? ' me' : '');
                 const rk = document.createElement('span'); rk.className = 'lb-rank'; rk.textContent = medals[i] || ('#' + (i + 1));
                 const nm = document.createElement('span'); nm.className = 'lb-name'; nm.textContent = r.name;
-                const sm = document.createElement('small'); sm.textContent = r.tier + ' · ' + r.solved + ' solved'; nm.appendChild(sm);
+                const sm = document.createElement('small'); sm.textContent = `${r.tier} · ${r.solved} solved`; nm.appendChild(sm);
                 const el = document.createElement('span'); el.className = 'lb-elo'; el.textContent = r.elo.toLocaleString();
                 li.append(rk, nm, el);
                 list.appendChild(li);
@@ -1197,7 +1232,7 @@
                 for (const diff of ['easy', 'medium', 'hard']) {
                     if (QUESTION_BUFFER[diff].length >= 4) continue;
                     await fetchBatch(diff);
-                    await sleep(5500);          /* OpenTDB allows one request every ~5s */
+                    await sleep(5500);
                 }
             } finally { bufferBusy = false; }
         }
@@ -1218,7 +1253,6 @@
             return Object.assign(shuffledQuestion(pick, Math.random), { source: 'bank' });
         }
 
-        /* Everyone gets the same Daily Special: picked and shuffled deterministically from the date */
         function getDailyQuestion(dateStr) {
             const [y, m, d] = dateStr.split('-').map(Number);
             const dayNum = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
@@ -1355,7 +1389,7 @@
             }
 
             const q = currentMode === 'daily' ? getDailyQuestion(today) : await fetchQuestion(getTargetDifficulty());
-            if (token !== challengeToken) return;      /* user switched mode while loading */
+            if (token !== challengeToken) return;
             activeChallenge = q;
 
             if (currentMode === 'puzzles') {
@@ -1399,7 +1433,6 @@
             const isCorrect = selectedIdx === activeChallenge.correct;
             const r = btnEl.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
 
-            /* ---------- Daily (2 hearts) ---------- */
             if (currentMode === 'daily') {
                 if (!isCorrect) {
                     currentDailyHearts--;
@@ -1445,7 +1478,6 @@
                 return;
             }
 
-            /* ---------- Ranked + Speed ---------- */
             stopSpeedTimer();
             allBtns.forEach(b => b.disabled = true);
 
@@ -1623,7 +1655,6 @@
         window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { initCanvas(); if (reduceMotion) renderNet(); }, 150); });
         document.addEventListener('visibilitychange', () => { if (reduceMotion) return; if (document.hidden) cancelAnimationFrame(netRaf); else netRaf = requestAnimationFrame(renderNet); });
 
-        /* confetti */
         const confCanvas = $('confetti'), cctx = confCanvas.getContext('2d');
         let confParts = [], confRaf = null;
         function sizeConfetti() {
@@ -1655,7 +1686,6 @@
             else { confRaf = null; cctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
         }
 
-        /* cursor glow, scroll progress, reveal */
         document.documentElement.classList.add('js');
         const glow = $('cursor-glow');
         if (canHover && !reduceMotion) {
