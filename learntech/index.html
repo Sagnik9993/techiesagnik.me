@@ -11,7 +11,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
 
     <script type="application/ld+json">
     {
@@ -665,11 +664,14 @@
            CLOUD: Google sign-in + Realtime Database
            ===================================================== */
         const FIREBASE_CONFIG = {
-            apiKey: 'AIzaSyCbTaFsE_V1L0MDhG0fKkb1GyoQ7KqBJz4',
-            authDomain: 'thalapathycounter.firebaseapp.com',
-            databaseURL: 'https://thalapathycounter-default-rtdb.asia-southeast1.firebasedatabase.app',
-            projectId: 'thalapathycounter',
-            appId: '1:34063807911:web:2efc06375265009e27b282'
+            apiKey: 'AIzaSyCjAvsCPssMjfijUoYVtfyySuy2LRHNuA0',
+            authDomain: 'learn-tech-website.firebaseapp.com',
+            databaseURL: 'https://learn-tech-website-default-rtdb.asia-southeast1.firebasedatabase.app',
+            projectId: 'learn-tech-website',
+            storageBucket: 'learn-tech-website.firebasestorage.app',
+            messagingSenderId: '439636182621',
+            appId: '1:439636182621:web:74276c0d5b806bf623efb4',
+            measurementId: 'G-JVBGBM55NZ'
         };
         let currentUser = null, db = null, auth = null, syncTimer = null;
         const toArr = (v) => Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v) : []);
