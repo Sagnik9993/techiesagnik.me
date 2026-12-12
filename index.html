@@ -1,1119 +1,674 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-      
-Techie Sagnik | PC Optimization &amp; Cinema Edits Portal</title>  <link rel="icon" type="image/jpeg" href="/favicon.jpg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techie Sagnik | PC Optimization &amp; Cinema Edits Portal</title>
+<link rel="icon" type="image/jpeg" href="/favicon.jpg">
 <link rel="apple-touch-icon" href="/favicon.jpg">
-    <meta name="description" content="Official central hub for Techie Sagnik — Windows optimizations, Thalapathy cinema edits, and ranked tech learning.">
-    <meta name="keywords" content="Techie Sagnik, Windows optimization, PC speedup, cleanmgr, tech puzzle, Thalapathy edits, Leo Das">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        /* ---------- BUG FIX: keep the particle canvas behind everything so it never blocks clicks ---------- */
-        #bg-canvas {
-            position: fixed !important;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 0 !important;
-            pointer-events: none !important;
-        }
-        .portal-container { position: relative; z-index: 1; }
-        .hero-section { position: relative; z-index: 5; }
-        .search-container { position: relative; z-index: 20; }
-        .search-results-dropdown { z-index: 30; }
-        #interactive-popup-card { z-index: 40; }
-        .top-navbar, .mode-switcher { position: relative; z-index: 10; }
-        .top-navbar a, .top-navbar button, .mode-btn, .search-chip, .popup-btn, .interactive-token { cursor: pointer; }
-        .interactive-token { outline-offset: 4px; }
-        body.gate-locked { overflow: hidden; }
-
-        /* ---------- LOGIN GATE ---------- */
-        #login-gate {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            background:
-                radial-gradient(circle at 50% 38%, rgba(0, 242, 254, 0.14), transparent 55%),
-                radial-gradient(circle at 80% 90%, rgba(255, 30, 86, 0.10), transparent 45%),
-                #05070d;
-            color: #e6f1ff;
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s;
-        }
-        #login-gate.leaving { opacity: 0; transform: scale(1.06); pointer-events: none; }
-        #login-gate.gone { display: none; }
-
-        #gate-grid {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(0, 242, 254, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 242, 254, 0.06) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 70%);
-            -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .gate-card {
-            position: relative;
-            width: min(420px, 100%);
-            padding: 38px 30px 30px;
-            text-align: center;
-            border: 1px solid rgba(0, 242, 254, 0.28);
-            border-radius: 18px;
-            background: rgba(8, 12, 22, 0.78);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            box-shadow: 0 0 60px rgba(0, 242, 254, 0.12), inset 0 0 40px rgba(0, 242, 254, 0.03);
-        }
-
-        .gate-avatar-wrap {
-            position: relative;
-            width: 96px;
-            height: 96px;
-            margin: 0 auto 18px;
-        }
-        .gate-avatar-wrap::before {
-            content: "";
-            position: absolute;
-            inset: -8px;
-            border-radius: 50%;
-            border: 2px solid transparent;
-            border-top-color: #00f2fe;
-            border-right-color: rgba(0, 242, 254, 0.3);
-            animation: gate-spin 2.4s linear infinite;
-        }
-        .gate-avatar {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid rgba(0, 242, 254, 0.5);
-            background: #0b1220;
-        }
-        @keyframes gate-spin { to { transform: rotate(360deg); } }
-
-        .gate-card h1 {
-            font-size: 1.55rem;
-            font-weight: 800;
-            letter-spacing: 0.01em;
-            margin: 0 0 6px;
-            color: #fff;
-        }
-        .gate-sub {
-            margin: 0 0 24px;
-            font-size: 0.88rem;
-            line-height: 1.5;
-            color: #8fa3bf;
-        }
-
-        .gate-status {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 20px;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.74rem;
-            color: #00f2fe;
-        }
-        .gate-status i {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #00f2fe;
-            box-shadow: 0 0 10px #00f2fe;
-            animation: gate-pulse 1.4s ease-in-out infinite;
-        }
-        @keyframes gate-pulse { 50% { opacity: 0.25; } }
-
-        #enter-portal-btn {
-            position: relative;
-            width: 100%;
-            padding: 15px 20px;
-            border: 0;
-            border-radius: 12px;
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            font-size: 1rem;
-            font-weight: 800;
-            letter-spacing: 0.04em;
-            color: #021014;
-            background: linear-gradient(135deg, #00f2fe, #4facfe);
-            cursor: pointer;
-            overflow: hidden;
-            box-shadow: 0 0 28px rgba(0, 242, 254, 0.4);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        #enter-portal-btn:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0, 242, 254, 0.6); }
-        #enter-portal-btn:active { transform: translateY(0) scale(0.98); }
-        #enter-portal-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-        #enter-portal-btn.granted { background: linear-gradient(135deg, #3dffa0, #00f2fe); pointer-events: none; }
-
-        .gate-hint {
-            margin-top: 14px;
-            font-size: 0.72rem;
-            color: #5f7390;
-        }
-        .gate-hint kbd {
-            font-family: 'Fira Code', monospace;
-            padding: 1px 6px;
-            border: 1px solid #2a3a52;
-            border-radius: 4px;
-            color: #8fa3bf;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .gate-avatar-wrap::before, .gate-status i { animation: none; }
-            #login-gate { transition: opacity 0.2s ease; }
-        }
-    </style>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Techie Sagnik",
-      "alternateName": "Sagnik Dey",
-      "url": "https://techiesagnik.me",
-      "jobTitle": "Tech Creator & Web Developer",
-      "sameAs": [
-        "https://www.youtube.com/@techiesagnik",
-        "https://github.com/sagnik9993"
-      ]
-    }
-    </script>
-
-    <script>
-        /* Decide before first paint whether the gate is needed (once per browser session). */
-        (function () {
-            var seen = false;
-            try { seen = sessionStorage.getItem('ts_portal_entered') === '1'; } catch (e) {}
-            if (!seen) document.documentElement.classList.add('needs-gate');
-        })();
-    </script>
-    <style>
-        html:not(.needs-gate) #login-gate { display: none; }
-    </style>
-
-    <style id="fx-style">
-        /* ====================== AMBIENT BACKGROUND ====================== */
-        #aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-        #aurora i { position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%; filter: blur(90px); opacity: .26; mix-blend-mode: screen; animation: auroraDrift 24s ease-in-out infinite alternate; }
-        #aurora i:nth-child(1) { background: radial-gradient(circle, #00f2fe, transparent 65%); top: -22vmax; left: -16vmax; }
-        #aurora i:nth-child(2) { background: radial-gradient(circle, #ff1e56, transparent 65%); bottom: -26vmax; right: -16vmax; animation-duration: 30s; animation-delay: -9s; }
-        #aurora i:nth-child(3) { background: radial-gradient(circle, #7c3aed, transparent 65%); top: 28vh; left: 34vw; opacity: .16; animation-duration: 36s; animation-delay: -4s; }
-        @keyframes auroraDrift { to { transform: translate3d(9vmax, 6vmax, 0) scale(1.18); } }
-
-        #scroll-progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 9000; transform-origin: 0 50%; transform: scaleX(0);
-            background: linear-gradient(90deg, #00f2fe, #7c3aed, #ff1e56, #ffb703); box-shadow: 0 0 12px rgba(0,242,254,.7); }
-
-        #cursor-glow { position: fixed; left: 0; top: 0; width: 460px; height: 460px; margin: -230px 0 0 -230px; border-radius: 50%; pointer-events: none; z-index: 2; opacity: 0; will-change: transform;
-            background: radial-gradient(circle, rgba(0,242,254,.13), rgba(124,58,237,.05) 45%, transparent 68%); mix-blend-mode: screen; transition: opacity .5s; }
-        #cursor-glow.on { opacity: 1; }
-        @media (hover: none) { #cursor-glow { display: none; } }
-
-        /* ====================== SCROLL REVEAL ====================== */
-        .js .reveal { opacity: 0; transform: translateY(30px) scale(.985); transition: opacity .8s ease, transform .9s cubic-bezier(.16,1,.3,1); }
-        .js .reveal.in { opacity: 1; transform: none; }
-
-        /* ====================== HERO EXTRAS ====================== */
-        .hero-kicker { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 16px; padding: 6px 14px; border-radius: 999px;
-            font-family: 'Fira Code', monospace; font-size: .68rem; font-weight: 700; letter-spacing: .12em; color: #7dd3fc;
-            background: rgba(0,242,254,.07); border: 1px solid rgba(0,242,254,.25); }
-        .hero-kicker i { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; animation: kickPulse 1.6s infinite; }
-        @keyframes kickPulse { 50% { opacity: .25; } }
-        #hero-headline { text-shadow: 0 0 40px rgba(0,242,254,.12); }
-
-        .type-strip { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 14px 18px; border-radius: 14px;
-            font-family: 'Fira Code', monospace; font-size: .95rem; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); }
-        .ts-label { color: #64748b; }
-        .ts-text { min-height: 1.3em; font-weight: 700; background: linear-gradient(90deg, #00f2fe, #a78bfa, #ff4d6d); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-        .ts-caret { width: 9px; height: 1.15em; background: #00f2fe; box-shadow: 0 0 10px #00f2fe; animation: caretBlink 1s step-end infinite; }
-        @keyframes caretBlink { 50% { opacity: 0; } }
-
-        /* ====================== DOMAIN CARDS (3D tilt + glare + neon border) ====================== */
-        @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-        @keyframes spinAng { to { --ang: 360deg; } }
-        .domain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; perspective: 1100px; }
-        .domain-card { position: relative; display: block; text-decoration: none; color: inherit; border-radius: 20px; padding: 2px;
-            background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.02));
-            transition: transform .18s ease-out, box-shadow .35s ease; will-change: transform; --gx: 50%; --gy: 0%; }
-        .domain-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0; transition: opacity .35s;
-            background: conic-gradient(from var(--ang), transparent 0 55%, var(--ac) 80%, transparent 100%);
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-            animation: spinAng 3.5s linear infinite; }
-        .domain-card:hover, .domain-card:focus-visible { box-shadow: 0 24px 70px var(--glow); }
-        .domain-card:hover::before, .domain-card:focus-visible::before { opacity: 1; }
-        .domain-card:focus-visible { outline: 2px solid var(--ac); outline-offset: 4px; }
-        .dc-body { position: relative; height: 100%; padding: 24px 22px 22px; border-radius: 18px; overflow: hidden;
-            background: linear-gradient(160deg, rgba(14,18,30,.94), rgba(8,10,18,.95)); }
-        .dc-body::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
-            background: radial-gradient(260px circle at var(--gx) var(--gy), rgba(255,255,255,.13), transparent 60%); }
-        .domain-card:hover .dc-body::after { opacity: 1; }
-        .dc-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 14px; font-size: 1.7rem; border-radius: 16px;
-            background: radial-gradient(circle at 30% 25%, var(--glow), rgba(255,255,255,.03)); border: 1px solid var(--ac); box-shadow: 0 0 24px var(--glow);
-            animation: iconFloat 4.5s ease-in-out infinite; }
-        .domain-card:nth-child(2) .dc-icon { animation-delay: -1.5s; }
-        .domain-card:nth-child(3) .dc-icon { animation-delay: -3s; }
-        @keyframes iconFloat { 50% { transform: translateY(-6px) rotate(-4deg); } }
-        .dc-body h3 { font-size: 1.15rem; color: #fff; margin: 0 0 7px; }
-        .dc-body p { font-size: .84rem; color: var(--text-med, #94a3b8); line-height: 1.55; margin: 0; }
-        .dc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-        .dc-chips span { font-family: 'Fira Code', monospace; font-size: .64rem; padding: 3px 9px; border-radius: 999px; color: var(--ac); border: 1px solid var(--ac); background: rgba(255,255,255,.03); }
-        .dc-cta { margin-top: 16px; font-family: 'Fira Code', monospace; font-size: .76rem; font-weight: 700; color: var(--ac); display: flex; align-items: center; gap: 8px; }
-        .dc-cta b { transition: transform .25s; }
-        .domain-card:hover .dc-cta b { transform: translateX(7px); }
-
-        /* ====================== TICKER ====================== */
-        .ticker { overflow: hidden; border-block: 1px solid rgba(255,255,255,.07);
-            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-        .ticker-track { display: flex; gap: 38px; width: max-content; padding: 13px 0; font-family: 'Fira Code', monospace; font-size: .78rem; color: #7f93ad; animation: tickerMove 42s linear infinite; }
-        .ticker:hover .ticker-track { animation-play-state: paused; }
-        .ticker-track span { white-space: nowrap; }
-        @keyframes tickerMove { to { transform: translateX(-50%); } }
-
-        /* ====================== VIDEO CARDS ====================== */
-        .video-card { transition: transform .3s ease, box-shadow .3s ease; }
-        .video-card:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(0,242,254,.16); }
-
-        /* ====================== LOGIN GATE UPGRADE ====================== */
-        #login-gate { perspective: 1100px; }
-        #gate-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-        #gate-grid { animation: gridMove 14s linear infinite; }
-        @keyframes gridMove { to { background-position: 0 44px; } }
-        .gate-card { transform-style: preserve-3d; transition: transform .14s ease-out, opacity .8s ease; will-change: transform; }
-        .gate-card::before { content: ""; position: absolute; inset: -1px; border-radius: 19px; padding: 2px; pointer-events: none;
-            background: conic-gradient(from var(--ang), transparent 0 50%, #00f2fe 72%, #7c3aed 86%, transparent 100%);
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-            animation: spinAng 4s linear infinite; }
-        .gate-card.warp { transform: translateZ(300px) scale(1.2) !important; opacity: 0; transition: transform .95s cubic-bezier(.6,0,.9,.4), opacity .8s ease .15s; }
-        .boot-log { height: 76px; margin: 0 0 12px; overflow: hidden; text-align: left; font-family: 'Fira Code', monospace; font-size: .69rem; line-height: 1.55; color: #6ee7f9; }
-        .boot-log div { white-space: nowrap; }
-        .boot-log .ok { color: #3dffa0; }
-        .boot-bar { height: 4px; margin-bottom: 14px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
-        .boot-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #00f2fe, #7c3aed, #ff1e56); box-shadow: 0 0 12px #00f2fe; transition: width .3s ease; }
-        #enter-portal-btn.ready { animation: readyPulse 1.8s ease-in-out infinite; }
-        @keyframes readyPulse { 50% { box-shadow: 0 0 54px rgba(0,242,254,.9), 0 0 0 7px rgba(0,242,254,.14); } }
-        #gate-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-        #gate-flash.go { animation: gateFlash 1s ease-out forwards; }
-        @keyframes gateFlash { 0% { opacity: 0; } 40% { opacity: .85; } 100% { opacity: 0; } }
-
-        @media (prefers-reduced-motion: reduce) {
-            #aurora i, .dc-icon, .ticker-track, .gate-card::before, .domain-card::before, #gate-grid, .hero-kicker i { animation: none; }
-            .js .reveal { opacity: 1; transform: none; transition: none; }
-            .gate-card.warp { transition: opacity .3s ease; transform: none !important; }
-        }
-    </style>
+<meta name="description" content="Official central hub for Techie Sagnik — Windows optimizations, Thalapathy cinema edits, and ranked tech learning.">
+<meta name="keywords" content="Techie Sagnik, Windows optimization, PC speedup, cleanmgr, tech puzzle, Thalapathy edits, Leo Das">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Techie Sagnik","alternateName":"Sagnik Dey","url":"https://techiesagnik.me","jobTitle":"Tech Creator & Web Developer","sameAs":["https://www.youtube.com/@techiesagnik","https://github.com/sagnik9993"]}
+</script>
+<script>
+(function(){var seen=false;try{seen=sessionStorage.getItem('ts_portal_entered')==='1';}catch(e){}if(!seen)document.documentElement.classList.add('needs-gate');})();
+</script>
+<style>
+:root{--bg:#05070d;--panel-border:rgba(255,255,255,.09);--text:#e6f1ff;--text-med:#94a3b8;--text-dim:#64748b;--accent-cyan:#00f2fe;--accent-red:#ff1e56;--accent-gold:#ffb703;--accent-purple:#7c3aed;--font-sans:'Plus Jakarta Sans',system-ui,sans-serif;--font-mono:'Fira Code',ui-monospace,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:var(--font-sans);color:var(--text);background:radial-gradient(circle at 15% -10%,rgba(0,242,254,.14),transparent 42rem),radial-gradient(circle at 85% 110%,rgba(255,30,86,.12),transparent 40rem),radial-gradient(circle at 50% 50%,rgba(124,58,237,.07),transparent 55rem),var(--bg);background-attachment:fixed;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(0,242,254,.35);color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#05070d}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#00f2fe,#7c3aed,#ff1e56);border-radius:999px;border:2px solid #05070d}
+a{color:inherit}
+button,input{font:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--accent-cyan);outline-offset:3px}
+.portal-container{position:relative;z-index:1;width:min(1180px,calc(100% - 32px));margin:0 auto;padding:18px 0 34px}
+.top-navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 2px 18px}
+.brand-cluster{min-width:0}
+.brand-avatar{width:52px;height:52px;flex-shrink:0;border-radius:50%;object-fit:cover;border:2px solid rgba(0,242,254,.55);background:#0b1220;box-shadow:0 0 22px rgba(0,242,254,.35)}
+.brand-meta{min-width:0}
+.brand-meta h2{margin:0;font-size:1.18rem;line-height:1.1;font-weight:800;letter-spacing:.01em;color:#fff;background:linear-gradient(90deg,#fff,#00f2fe 45%,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#brand-subtitle{display:block;min-height:1em;margin-top:4px;font-family:var(--font-mono);font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-med)}
+.nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.sfx-toggle{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:999px;border:1px solid rgba(0,242,254,.35);background:rgba(0,242,254,.07);color:#a5f3fc;font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease,background .18s ease}
+.sfx-toggle:hover{transform:translateY(-1px);border-color:rgba(0,242,254,.8);box-shadow:0 0 18px rgba(0,242,254,.28);color:#fff}
+.sfx-toggle.off{color:var(--text-dim);border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.02);box-shadow:none;opacity:.7}
+.btn-subscribe{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#ff0033,#ff5e3a);color:#fff;font-size:.84rem;font-weight:800;text-decoration:none;box-shadow:0 10px 26px rgba(255,30,86,.35);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.btn-subscribe:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 14px 34px rgba(255,30,86,.5)}
+.mode-switcher{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:min(920px,100%);margin:6px auto 22px}
+.mode-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));color:var(--text);font-size:.9rem;font-weight:800;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease}
+.mode-btn:hover{transform:translateY(-3px)}
+.mode-switcher .mode-btn:nth-child(1):hover{border-color:rgba(0,242,254,.65);color:#a5f3fc;box-shadow:0 16px 36px rgba(0,242,254,.22)}
+.mode-switcher .mode-btn:nth-child(2):hover{border-color:rgba(255,30,86,.65);color:#ffb3c6;box-shadow:0 16px 36px rgba(255,30,86,.24)}
+.mode-switcher .mode-btn:nth-child(3):hover{border-color:rgba(255,183,3,.65);color:#ffe08a;box-shadow:0 16px 36px rgba(255,183,3,.22)}
+.search-container{position:relative;z-index:20;width:min(860px,100%);margin:10px auto 8px}
+.search-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:18px;border:1px solid var(--panel-border);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 45px rgba(0,0,0,.32)}
+.search-input{flex:1 1 240px;min-width:0;border:0;outline:none;background:transparent;color:var(--text);font-size:.96rem}
+.search-input::placeholder{color:#5f7390;opacity:1}
+.search-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.search-chip{padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:var(--text-med);font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.08em;cursor:pointer;transition:color .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.search-chip:hover{color:#fff;border-color:rgba(0,242,254,.55)}
+.search-chip.active{border-color:transparent;background:linear-gradient(135deg,#00f2fe,#4facfe);color:#021014;box-shadow:0 0 18px rgba(0,242,254,.35)}
+.search-results-dropdown{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:30;max-height:320px;overflow-y:auto;border-radius:16px;border:1px solid rgba(0,242,254,.22);background:rgba(6,10,18,.97);box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 30px rgba(0,242,254,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.search-result-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer;transition:background .15s ease}
+.search-result-item:last-child{border-bottom:0}
+.search-result-item:hover,.search-result-item:focus-visible{background:rgba(0,242,254,.08);outline:none}
+.result-title{color:var(--text);font-size:.88rem;font-weight:600;line-height:1.4}
+.result-tag{flex-shrink:0;padding:3px 8px;border-radius:999px;border:1px solid rgba(0,242,254,.45);background:rgba(0,242,254,.07);color:#67e8f9;font-family:var(--font-mono);font-size:.62rem;font-weight:700;letter-spacing:.08em}
+.hero-section{position:relative;z-index:5;padding:58px 12px 26px;text-align:center}
+#hero-headline{max-width:980px;margin:0 auto;color:#fff;font-size:clamp(2rem,5.2vw,3.7rem);font-weight:800;line-height:1.13;letter-spacing:-.02em;text-wrap:balance}
+.interactive-token{color:var(--accent-cyan);padding:0 2px;border-bottom:2px dashed var(--accent-cyan);border-radius:4px;cursor:pointer;outline-offset:4px;transition:text-shadow .2s ease,background .2s ease}
+.interactive-token:hover,.interactive-token:focus-visible{background:rgba(255,255,255,.05);text-shadow:0 0 18px currentColor}
+#interactive-popup-card{position:absolute;top:6px;right:4px;z-index:40;width:min(300px,calc(100% - 8px));padding:17px;border-radius:16px;border:1px solid rgba(0,242,254,.32);background:rgba(7,11,20,.94);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 32px rgba(0,242,254,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-align:left;opacity:0;visibility:hidden;transform:translateY(10px) scale(.97);pointer-events:none;transition:opacity .28s ease,transform .28s cubic-bezier(.16,1,.3,1),visibility .28s}
+#interactive-popup-card.active{opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:auto}
+.popup-badge{display:inline-block;margin-bottom:9px;padding:4px 8px;border-radius:999px;border:1px solid rgba(0,242,254,.4);background:rgba(0,242,254,.08);color:#00f2fe;font-family:var(--font-mono);font-size:.62rem;font-weight:700;letter-spacing:.12em}
+.popup-title{margin:0 0 7px;color:#fff;font-size:1.02rem;font-weight:800;line-height:1.3}
+.popup-desc{margin:0 0 13px;color:var(--text-med);font-size:.82rem;line-height:1.55}
+.popup-btn{width:100%;padding:10px 12px;border:0;border-radius:10px;background:linear-gradient(135deg,#00f2fe,#4facfe);color:#021014;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(0,242,254,.3);transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.popup-btn:hover{transform:translateY(-1px);filter:brightness(1.07);box-shadow:0 14px 30px rgba(0,242,254,.42)}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;width:min(1180px,100%);margin:0 auto}
+.video-card{min-width:0;overflow:hidden;border-radius:18px;border:1px solid var(--panel-border);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));box-shadow:0 18px 45px rgba(0,0,0,.32)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 0}
+.badge-tag{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-family:var(--font-mono);font-size:.62rem;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.badge-new{background:linear-gradient(135deg,#3dffa0,#00f2fe);color:#021014;box-shadow:0 0 18px rgba(0,242,254,.35)}
+.badge-popular{background:linear-gradient(135deg,#ff1e56,#ff7a18);color:#fff;box-shadow:0 0 18px rgba(255,30,86,.4)}
+.iframe-container{position:relative;aspect-ratio:16/9;margin:14px 16px 0;overflow:hidden;border-radius:13px;border:1px solid rgba(255,255,255,.08);background:#000}
+.iframe-container.short{width:min(100%,300px);aspect-ratio:9/16;margin:14px auto 0}
+.iframe-container iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+.video-title{margin:0;padding:16px 18px 18px;color:#fff;font-size:1.05rem;font-weight:700;line-height:1.35}
+.portal-container>footer{margin-top:28px;padding:26px 10px 8px;border-top:1px solid rgba(255,255,255,.07);color:var(--text-dim);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-align:center}
+@media(max-width:760px){
+.portal-container{width:calc(100% - 24px);padding-top:14px}
+.top-navbar{justify-content:center}
+.brand-cluster{display:flex;width:100%;justify-content:center}
+.nav-actions{width:100%;justify-content:center}
+.mode-switcher{gap:8px}
+.mode-btn{flex:1 1 150px;padding:11px 12px;font-size:.84rem}
+.hero-section{padding:46px 4px 24px}
+#interactive-popup-card{top:0;right:8px;left:8px;width:auto}
+.video-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+.search-box{padding:11px}
+.search-input{flex-basis:180px;font-size:.92rem}
+.search-chips{order:3;width:100%;justify-content:center}
+}
+@media(max-width:480px){
+.brand-avatar{width:44px;height:44px}
+.brand-meta h2{font-size:1.05rem}
+.btn-subscribe{padding:9px 13px;font-size:.78rem}
+.sfx-toggle{padding:8px 10px}
+.mode-btn{flex-basis:100%}
+.iframe-container.short{width:min(100%,270px)}
+.video-title{font-size:.98rem}
+}
+#bg-canvas{position:fixed!important;inset:0;width:100vw;height:100vh;z-index:0!important;pointer-events:none!important}
+.top-navbar a,.top-navbar button,.mode-btn,.search-chip,.popup-btn,.interactive-token{cursor:pointer}
+body.gate-locked{overflow:hidden}
+html:not(.needs-gate) #login-gate{display:none}
+#login-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 38%,rgba(0,242,254,.14),transparent 55%),radial-gradient(circle at 80% 90%,rgba(255,30,86,.10),transparent 45%),#05070d;color:#e6f1ff;font-family:var(--font-sans);transition:opacity .7s ease,transform .7s ease,visibility .7s;perspective:1100px}
+#login-gate.leaving{opacity:0;transform:scale(1.06);pointer-events:none}
+#login-gate.gone{display:none}
+#gate-canvas{position:absolute;inset:0;width:100%;height:100%}
+#gate-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,242,254,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,242,254,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 70%);pointer-events:none;animation:gridMove 14s linear infinite}
+@keyframes gridMove{to{background-position:0 44px}}
+.gate-card{position:relative;width:min(420px,100%);padding:38px 30px 30px;text-align:center;border:1px solid rgba(0,242,254,.28);border-radius:18px;background:rgba(8,12,22,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 60px rgba(0,242,254,.12),inset 0 0 40px rgba(0,242,254,.03);transform-style:preserve-3d;transition:transform .14s ease-out,opacity .8s ease;will-change:transform}
+.gate-card::before{content:"";position:absolute;inset:-1px;border-radius:19px;padding:2px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 50%,#00f2fe 72%,#7c3aed 86%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinAng 4s linear infinite}
+.gate-card.warp{transform:translateZ(300px) scale(1.2)!important;opacity:0;transition:transform .95s cubic-bezier(.6,0,.9,.4),opacity .8s ease .15s}
+.gate-avatar-wrap{position:relative;width:96px;height:96px;margin:0 auto 18px}
+.gate-avatar-wrap::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid transparent;border-top-color:#00f2fe;border-right-color:rgba(0,242,254,.3);animation:gate-spin 2.4s linear infinite}
+.gate-avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid rgba(0,242,254,.5);background:#0b1220}
+@keyframes gate-spin{to{transform:rotate(360deg)}}
+@keyframes spinAng{to{--ang:360deg}}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.gate-card h1{font-size:1.55rem;font-weight:800;letter-spacing:.01em;margin:0 0 6px;color:#fff}
+.gate-sub{margin:0 0 24px;font-size:.88rem;line-height:1.5;color:#8fa3bf}
+.boot-log{height:76px;margin:0 0 12px;overflow:hidden;text-align:left;font-family:var(--font-mono);font-size:.69rem;line-height:1.55;color:#6ee7f9}
+.boot-log div{white-space:nowrap}
+.boot-log .ok{color:#3dffa0}
+.boot-bar{height:4px;margin-bottom:14px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.boot-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00f2fe,#7c3aed,#ff1e56);box-shadow:0 0 12px #00f2fe;transition:width .3s ease}
+.gate-status{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px;font-family:var(--font-mono);font-size:.74rem;color:#00f2fe}
+.gate-status i{width:8px;height:8px;border-radius:50%;background:#00f2fe;box-shadow:0 0 10px #00f2fe;animation:gate-pulse 1.4s ease-in-out infinite}
+@keyframes gate-pulse{50%{opacity:.25}}
+#enter-portal-btn{position:relative;width:100%;padding:15px 20px;border:0;border-radius:12px;font-family:var(--font-sans);font-size:1rem;font-weight:800;letter-spacing:.04em;color:#021014;background:linear-gradient(135deg,#00f2fe,#4facfe);cursor:pointer;overflow:hidden;box-shadow:0 0 28px rgba(0,242,254,.4);transition:transform .15s ease,box-shadow .15s ease}
+#enter-portal-btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(0,242,254,.6)}
+#enter-portal-btn:active{transform:translateY(0) scale(.98)}
+#enter-portal-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#enter-portal-btn.granted{background:linear-gradient(135deg,#3dffa0,#00f2fe);pointer-events:none}
+#enter-portal-btn.ready{animation:readyPulse 1.8s ease-in-out infinite}
+@keyframes readyPulse{50%{box-shadow:0 0 54px rgba(0,242,254,.9),0 0 0 7px rgba(0,242,254,.14)}}
+.gate-hint{margin-top:14px;font-size:.72rem;color:#5f7390}
+.gate-hint kbd{font-family:var(--font-mono);padding:1px 6px;border:1px solid #2a3a52;border-radius:4px;color:#8fa3bf}
+#gate-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#gate-flash.go{animation:gateFlash 1s ease-out forwards}
+@keyframes gateFlash{0%{opacity:0}40%{opacity:.85}100%{opacity:0}}
+#aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.26;mix-blend-mode:screen;animation:auroraDrift 24s ease-in-out infinite alternate}
+#aurora i:nth-child(1){background:radial-gradient(circle,#00f2fe,transparent 65%);top:-22vmax;left:-16vmax}
+#aurora i:nth-child(2){background:radial-gradient(circle,#ff1e56,transparent 65%);bottom:-26vmax;right:-16vmax;animation-duration:30s;animation-delay:-9s}
+#aurora i:nth-child(3){background:radial-gradient(circle,#7c3aed,transparent 65%);top:28vh;left:34vw;opacity:.16;animation-duration:36s;animation-delay:-4s}
+@keyframes auroraDrift{to{transform:translate3d(9vmax,6vmax,0) scale(1.18)}}
+#scroll-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:9000;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#00f2fe,#7c3aed,#ff1e56,#ffb703);box-shadow:0 0 12px rgba(0,242,254,.7)}
+#cursor-glow{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;pointer-events:none;z-index:2;opacity:0;will-change:transform;background:radial-gradient(circle,rgba(0,242,254,.13),rgba(124,58,237,.05) 45%,transparent 68%);mix-blend-mode:screen;transition:opacity .5s}
+#cursor-glow.on{opacity:1}
+@media(hover:none){#cursor-glow{display:none}}
+.js .reveal{opacity:0;transform:translateY(30px) scale(.985);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:16px;padding:6px 14px;border-radius:999px;font-family:var(--font-mono);font-size:.68rem;font-weight:700;letter-spacing:.12em;color:#7dd3fc;background:rgba(0,242,254,.07);border:1px solid rgba(0,242,254,.25)}
+.hero-kicker i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:kickPulse 1.6s infinite}
+@keyframes kickPulse{50%{opacity:.25}}
+#hero-headline{text-shadow:0 0 40px rgba(0,242,254,.12)}
+.type-strip{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 18px;border-radius:14px;font-family:var(--font-mono);font-size:.95rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.ts-label{color:#64748b}
+.ts-text{min-height:1.3em;font-weight:700;background:linear-gradient(90deg,#00f2fe,#a78bfa,#ff4d6d);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ts-caret{width:9px;height:1.15em;background:#00f2fe;box-shadow:0 0 10px #00f2fe;animation:caretBlink 1s step-end infinite}
+@keyframes caretBlink{50%{opacity:0}}
+.domain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;perspective:1100px}
+.domain-card{position:relative;display:block;text-decoration:none;color:inherit;border-radius:20px;padding:2px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.02));transition:transform .18s ease-out,box-shadow .35s ease;will-change:transform;--gx:50%;--gy:0%}
+.domain-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;transition:opacity .35s;background:conic-gradient(from var(--ang),transparent 0 55%,var(--ac) 80%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinAng 3.5s linear infinite}
+.domain-card:hover,.domain-card:focus-visible{box-shadow:0 24px 70px var(--glow)}
+.domain-card:hover::before,.domain-card:focus-visible::before{opacity:1}
+.domain-card:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.dc-body{position:relative;height:100%;padding:24px 22px 22px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,rgba(14,18,30,.94),rgba(8,10,18,.95))}
+.dc-body::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--gx) var(--gy),rgba(255,255,255,.13),transparent 60%)}
+.domain-card:hover .dc-body::after{opacity:1}
+.dc-icon{width:54px;height:54px;display:grid;place-items:center;margin-bottom:14px;font-size:1.7rem;border-radius:16px;background:radial-gradient(circle at 30% 25%,var(--glow),rgba(255,255,255,.03));border:1px solid var(--ac);box-shadow:0 0 24px var(--glow);animation:iconFloat 4.5s ease-in-out infinite}
+.domain-card:nth-child(2) .dc-icon{animation-delay:-1.5s}
+.domain-card:nth-child(3) .dc-icon{animation-delay:-3s}
+@keyframes iconFloat{50%{transform:translateY(-6px) rotate(-4deg)}}
+.dc-body h3{font-size:1.15rem;color:#fff;margin:0 0 7px}
+.dc-body p{font-size:.84rem;color:var(--text-med);line-height:1.55;margin:0}
+.dc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.dc-chips span{font-family:var(--font-mono);font-size:.64rem;padding:3px 9px;border-radius:999px;color:var(--ac);border:1px solid var(--ac);background:rgba(255,255,255,.03)}
+.dc-cta{margin-top:16px;font-family:var(--font-mono);font-size:.76rem;font-weight:700;color:var(--ac);display:flex;align-items:center;gap:8px}
+.dc-cta b{transition:transform .25s}
+.domain-card:hover .dc-cta b{transform:translateX(7px)}
+.ticker{overflow:hidden;border-block:1px solid rgba(255,255,255,.07);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ticker-track{display:flex;gap:38px;width:max-content;padding:13px 0;font-family:var(--font-mono);font-size:.78rem;color:#7f93ad;animation:tickerMove 42s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{white-space:nowrap}
+@keyframes tickerMove{to{transform:translateX(-50%)}}
+.video-card{transition:transform .3s ease,box-shadow .3s ease}
+.video-card:hover{transform:translateY(-6px);box-shadow:0 24px 64px rgba(0,242,254,.16)}
+@media(prefers-reduced-motion:reduce){
+#aurora i,.dc-icon,.ticker-track,.gate-card::before,.domain-card::before,#gate-grid,.hero-kicker i,.gate-avatar-wrap::before,.gate-status i{animation:none}
+.js .reveal{opacity:1;transform:none;transition:none}
+.gate-card.warp{transition:opacity .3s ease;transform:none!important}
+#login-gate{transition:opacity .2s ease}
+}
+</style>
 </head>
 <body>
-
-    <!-- ================= LOGIN GATE ================= -->
-    <div id="login-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-        <canvas id="gate-canvas"></canvas>
-        <div id="gate-grid"></div>
-        <div class="gate-card" id="gate-card">
-            <div class="gate-avatar-wrap">
-                <img class="gate-avatar" src="logo.png" alt="Techie Sagnik" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Techie+Sagnik&background=00f2fe&color=000&bold=true'">
-            </div>
-            <h1 id="gate-title">Techie Sagnik</h1>
-            <p class="gate-sub">PC fixes, cinema edits and ranked tech puzzles, all in one place.</p>
-            <div class="boot-log" id="boot-log" aria-hidden="true"></div>
-            <div class="boot-bar" aria-hidden="true"><i id="boot-fill"></i></div>
-            <div class="gate-status"><i></i><span id="gate-status-text">Booting portal...</span></div>
-            <button type="button" id="enter-portal-btn">Enter Portal</button>
-            <p class="gate-hint">or press <kbd>Enter</kbd></p>
-        </div>
-        <div id="gate-flash"></div>
-    </div>
-
-    <div id="scroll-progress"></div>
-    <div id="aurora"><i></i><i></i><i></i></div>
-    <canvas id="bg-canvas"></canvas>
-    <div id="cursor-glow"></div>
-
-    <div class="portal-container">
-        <header class="top-navbar">
-            <div class="brand-cluster">
-                <a href="index.html" style="display:flex; align-items:center; gap:12px; text-decoration:none;">
-                    <img class="brand-avatar" src="logo.png" alt="Techie Sagnik" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Techie+Sagnik&background=00f2fe&color=000&bold=true'">
-                    <div class="brand-meta">
-                        <h2>Techie Sagnik</h2>
-                        <span id="brand-subtitle">Creator Hub &amp; Knowledge Base</span>
-                    </div>
-                </a>
-            </div>
-
-            <div class="nav-actions">
-                <a href="about.html" class="sfx-toggle" style="text-decoration: none; display: inline-flex; align-items: center;">About</a>
-                <button type="button" class="sfx-toggle" id="sfx-btn">SFX: ON</button>
-                <a href="https://www.youtube.com/channel/UC7iDb0g7a62P5tcSEwZeAFA?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-subscribe">
-                    Subscribe ➔
-                </a>
-            </div>
-        </header>
-
-        <nav class="mode-switcher">
-            <a href="tech/" class="mode-btn">⚡ Cyber &amp; Tech Lab</a>
-            <a href="thalapathycorner/" class="mode-btn">🔥 Thalapathy Arena</a>
-            <a href="learntech/" class="mode-btn">📚 TechLearn Lab</a>
-        </nav>
-
-        <div class="search-container">
-            <div class="search-box">
-                <span style="font-size: 1rem; color: var(--text-med);">🔍</span>
-                <input type="text" class="search-input" id="search-input" autocomplete="off" placeholder="Search fixes, shortcuts, or cinema edits (e.g. slow, cleanmgr, leo)...">
-                <div class="search-chips">
-                    <button type="button" class="search-chip active" data-filter="all">ALL</button>
-                    <button type="button" class="search-chip" data-filter="fix">FIXES</button>
-                    <button type="button" class="search-chip" data-filter="video">VIDEOS</button>
-                    <button type="button" class="search-chip" data-filter="learn">LEARN</button>
-                </div>
-            </div>
-            <div class="search-results-dropdown" id="search-results"></div>
-        </div>
-
-        <section class="hero-section">
-            <div id="interactive-popup-card">
-                <span class="popup-badge" id="popup-badge">QUICK PREVIEW</span>
-                <h3 class="popup-title" id="popup-title">Tip Title</h3>
-                <p class="popup-desc" id="popup-desc"></p>
-                <button type="button" class="popup-btn" id="popup-btn">Open Section ➔</button>
-            </div>
-
-            <div class="hero-kicker"><i></i>LIVE · TECH · CINEMA · LEARNING</div>
-            <h1 id="hero-headline">
-                Explore <span class="interactive-token" id="token-tech" tabindex="0" role="button">PC Optimizations</span>, Experience
-                <span class="interactive-token" style="color:var(--accent-red); border-bottom-color:var(--accent-red);" id="token-cinema" tabindex="0" role="button">Mass Cinema</span>, and Master
-                <span class="interactive-token" style="color:var(--accent-gold); border-bottom-color:var(--accent-gold);" id="token-rank" tabindex="0" role="button">Ranked Tech</span>.
-            </h1>
-            <p style="color: var(--text-med); margin-top: 12px; font-size: 0.95rem;">
-                Select a dedicated domain below or search the knowledge base for instant fixes!
-            </p>
-        </section>
-
-        <div class="type-strip" aria-live="off"><span class="ts-label">I want to</span><span class="ts-text" id="ts-text">speed up my PC</span><i class="ts-caret"></i></div>
-
-        <section class="domain-grid">
-            <a href="tech/" class="domain-card" style="--ac:#00f2fe; --glow:rgba(0,242,254,.28);">
-                <div class="dc-body">
-                    <div class="dc-icon">⚡</div>
-                    <h3>Cyber &amp; Tech Lab</h3>
-                    <p>Interactive Windows Run command emulator, keyboard shortcut diagnostics, and disk cleanup guides.</p>
-                    <div class="dc-chips"><span>6 CLI tools</span><span>6 shortcuts</span><span>Win 11 sim</span></div>
-                    <div class="dc-cta">ENTER LAB <b>➔</b></div>
-                </div>
-            </a>
-
-            <a href="thalapathycorner/" class="domain-card" style="--ac:#ff1e56; --glow:rgba(255,30,86,.3);">
-                <div class="dc-body">
-                    <div class="dc-icon">🔥</div>
-                    <h3>Thalapathy Arena</h3>
-                    <p>Global community aura meter, instant cinema beat triggers, and high-energy video tributes.</p>
-                    <div class="dc-chips"><span>Live aura meter</span><span>4 SFX pads</span><span>Edits</span></div>
-                    <div class="dc-cta">ENTER ARENA <b>➔</b></div>
-                </div>
-            </a>
-
-            <a href="learntech/" class="domain-card" style="--ac:#ffb703; --glow:rgba(255,183,3,.3);">
-                <div class="dc-body">
-                    <div class="dc-icon">📚</div>
-                    <h3>TechLearn Lab</h3>
-                    <p>Competitive Elo rating system, rank calibration, unlockable achievement badges, and interactive modules.</p>
-                    <div class="dc-chips"><span>Elo ranked</span><span>Badges</span><span>Puzzles</span></div>
-                    <div class="dc-cta">START PUZZLES <b>➔</b></div>
-                </div>
-            </a>
-        </section>
-
-        <div class="ticker" aria-hidden="true">
-            <div class="ticker-track" id="ticker-track">
-                <span>⚡ sfc /scannow</span><span>🧹 cleanmgr</span><span>⌨️ Win + .</span><span>🔥 Global Aura Meter</span><span>🎬 Cinema SFX</span>
-                <span>🏆 Elo Rankings</span><span>🛡️ mrt</span><span>📊 resmon</span><span>📋 Win + V</span><span>🌐 ipconfig /flushdns</span>
-            </div>
-        </div>
-
-        <main class="video-grid" style="margin-top: 10px;">
-            <article class="video-card">
-                <div class="card-top">
-                    <span class="badge-tag badge-new">🚀 FEATURED SYSTEM HACK</span>
-                    <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #94a3b8;">HD / SHORTS</span>
-                </div>
-                <div class="iframe-container">
-                    <iframe src="https://www.youtube-nocookie.com/embed/_-SvBNpiF3E" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="Windows Cleanup Guide"></iframe>
-                </div>
-                <h2 class="video-title">How to Clear Gigabytes of Hidden Windows Junk Fast! 🚀</h2>
-            </article>
-
-            <article class="video-card">
-                <div class="card-top">
-                    <span class="badge-tag badge-popular">🔥 MASS CINEMA EDIT</span>
-                    <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #94a3b8;">9:16 VERTICAL</span>
-                </div>
-                <div class="iframe-container short">
-                    <iframe src="https://www.youtube-nocookie.com/embed/683RsckWKG4" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="JD vs Leo Das"></iframe>
-                </div>
-                <h2 class="video-title">JD vs Leo Das: The Ultimate Clash ⚔️ Comment Your Fav!</h2>
-            </article>
-        </main>
-
-        <footer>
-            © 2026 TECHIE SAGNIK // OFFICIAL CENTRAL PORTAL
-        </footer>
-    </div>
-
-    <script>
-    (function () {
-        'use strict';
-
-        /* =====================================================
-           AUDIO
-           ===================================================== */
-        var sfxEnabled = true;
-        var audioCtx = null;
-        var sfxBtn = document.getElementById('sfx-btn');
-
-        function ensureAudioContext() {
-            try {
-                if (!audioCtx) {
-                    var AC = window.AudioContext || window.webkitAudioContext;
-                    if (!AC) return null;
-                    audioCtx = new AC();
-                }
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-            } catch (e) { return null; }
-            return audioCtx;
-        }
-
-        /* Short UI tick used for hovers, chips and toggles. */
-        function playSound(freq) {
-            freq = freq || 1950;
-            if (!sfxEnabled) return;
-            var ac = ensureAudioContext();
-            if (!ac) return;
-            try {
-                var t = ac.currentTime;
-                var osc = ac.createOscillator();
-                var gain = ac.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, t);
-                osc.frequency.exponentialRampToValueAtTime(1100, t + 0.05);
-                gain.gain.setValueAtTime(0.0001, t);
-                gain.gain.exponentialRampToValueAtTime(0.09, t + 0.005);
-                gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
-                osc.connect(gain);
-                gain.connect(ac.destination);
-                osc.start(t);
-                osc.stop(t + 0.07);
-            } catch (e) {}
-        }
-
-        /* Login sound: low sweep + rising chord arpeggio + soft shimmer. About 1.6 seconds. */
-        function playLoginSound() {
-            var ac = ensureAudioContext();
-            if (!ac) return;
-            try {
-                var t0 = ac.currentTime + 0.02;
-
-                var master = ac.createGain();
-                master.gain.setValueAtTime(0.0001, t0);
-                master.gain.exponentialRampToValueAtTime(0.5, t0 + 0.05);
-                master.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.9);
-
-                var comp = ac.createDynamicsCompressor();
-                master.connect(comp);
-                comp.connect(ac.destination);
-
-                /* Sub sweep (the "power on" thump) */
-                var sub = ac.createOscillator();
-                var subGain = ac.createGain();
-                sub.type = 'sine';
-                sub.frequency.setValueAtTime(70, t0);
-                sub.frequency.exponentialRampToValueAtTime(160, t0 + 0.5);
-                subGain.gain.setValueAtTime(0.0001, t0);
-                subGain.gain.exponentialRampToValueAtTime(0.7, t0 + 0.08);
-                subGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.7);
-                sub.connect(subGain);
-                subGain.connect(master);
-                sub.start(t0);
-                sub.stop(t0 + 0.75);
-
-                /* Rising arpeggio: C5 E5 G5 C6 E6 */
-                var notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-                notes.forEach(function (f, i) {
-                    var t = t0 + 0.12 + i * 0.1;
-                    var dur = i === notes.length - 1 ? 1.1 : 0.45;
-
-                    [0, 6].forEach(function (detune, k) {
-                        var o = ac.createOscillator();
-                        var g = ac.createGain();
-                        o.type = k === 0 ? 'triangle' : 'sine';
-                        o.frequency.value = f;
-                        o.detune.value = detune;
-                        g.gain.setValueAtTime(0.0001, t);
-                        g.gain.exponentialRampToValueAtTime(k === 0 ? 0.28 : 0.16, t + 0.015);
-                        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-                        o.connect(g);
-                        g.connect(master);
-                        o.start(t);
-                        o.stop(t + dur + 0.05);
-                    });
-                });
-
-                /* High shimmer on the final note */
-                var tS = t0 + 0.12 + (notes.length - 1) * 0.1;
-                var sh = ac.createOscillator();
-                var shGain = ac.createGain();
-                sh.type = 'sine';
-                sh.frequency.setValueAtTime(2637, tS);
-                sh.frequency.exponentialRampToValueAtTime(3136, tS + 0.9);
-                shGain.gain.setValueAtTime(0.0001, tS);
-                shGain.gain.exponentialRampToValueAtTime(0.07, tS + 0.05);
-                shGain.gain.exponentialRampToValueAtTime(0.0001, tS + 1.0);
-                sh.connect(shGain);
-                shGain.connect(master);
-                sh.start(tS);
-                sh.stop(tS + 1.05);
-            } catch (e) {}
-        }
-
-        window.addEventListener('pointerdown', ensureAudioContext, { once: true });
-        window.addEventListener('keydown', ensureAudioContext, { once: true });
-
-        sfxBtn.addEventListener('click', function () {
-            sfxEnabled = !sfxEnabled;
-            sfxBtn.textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
-            sfxBtn.classList.toggle('off', !sfxEnabled);
-            if (sfxEnabled) playSound(1800);
-        });
-
-        /* =====================================================
-           LOGIN GATE
-           ===================================================== */
-        var gate = document.getElementById('login-gate');
-        var enterBtn = document.getElementById('enter-portal-btn');
-        var gateStatus = document.getElementById('gate-status-text');
-        var entering = false;
-
-        function gateIsOpen() {
-            return document.documentElement.classList.contains('needs-gate') && !gate.classList.contains('gone');
-        }
-
-        if (gateIsOpen()) {
-            document.body.classList.add('gate-locked');
-            setTimeout(function () { try { enterBtn.focus({ preventScroll: true }); } catch (e) {} }, 50);
-        }
-
-        function enterPortal() {
-            if (entering || !gateIsOpen()) return;
-            entering = true;
-
-            playLoginSound();
-
-            enterBtn.classList.remove('ready');
-            enterBtn.classList.add('granted');
-            enterBtn.textContent = 'Access granted';
-            gateStatus.textContent = 'Welcome back';
-            document.getElementById('boot-fill').style.width = '100%';
-
-            try { sessionStorage.setItem('ts_portal_entered', '1'); } catch (e) {}
-
-            if (!gReduce) {
-                gTarget = 44;                                              /* hyperspace */
-                document.getElementById('gate-flash').classList.add('go');
-                document.getElementById('gate-card').classList.add('warp');
-            }
-
-            setTimeout(function () {
-                gate.classList.add('leaving');
-                document.body.classList.remove('gate-locked');
-                setTimeout(function () {
-                    gate.classList.add('gone');
-                    document.documentElement.classList.remove('needs-gate');
-                    cancelAnimationFrame(gRaf);
-                }, 750);
-            }, gReduce ? 400 : 1100);
-        }
-
-        /* ---------- gate starfield (3D warp) ---------- */
-        var gReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var gc = document.getElementById('gate-canvas');
-        var gx = gc.getContext('2d');
-        var gStars = [], gSpeed = 0.7, gTarget = 0.7, gRaf = null, gMx = 0, gMy = 0;
-        var gColors = ['#aef6ff', '#ffffff', '#ff9bb5', '#c4b5fd', '#7dd3fc'];
-
-        function newStar(randomZ) {
-            return { x: (Math.random() - 0.5) * 2400, y: (Math.random() - 0.5) * 2400,
-                     z: randomZ ? Math.random() * 1000 + 1 : 1000, c: gColors[(Math.random() * gColors.length) | 0] };
-        }
-        function gResize() {
-            var dpr = Math.min(window.devicePixelRatio || 1, 2);
-            gc.width = window.innerWidth * dpr;
-            gc.height = window.innerHeight * dpr;
-            gx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        function gFrame() {
-            var w = window.innerWidth, h = window.innerHeight;
-            var cx = w / 2 + gMx * 50, cy = h / 2 + gMy * 50, f = Math.min(w, h) * 0.55;
-            gx.clearRect(0, 0, w, h);
-            gSpeed += (gTarget - gSpeed) * 0.05;
-            gx.lineCap = 'round';
-            for (var i = 0; i < gStars.length; i++) {
-                var st = gStars[i];
-                var pz = st.z + gSpeed * 2.2 + 1;
-                st.z -= gSpeed;
-                if (st.z < 1) { gStars[i] = newStar(false); continue; }
-                var sx = cx + (st.x / st.z) * f, sy = cy + (st.y / st.z) * f;
-                var px = cx + (st.x / pz) * f, py = cy + (st.y / pz) * f;
-                if (sx < -50 || sx > w + 50 || sy < -50 || sy > h + 50) { gStars[i] = newStar(false); continue; }
-                var depth = 1 - st.z / 1000;
-                gx.globalAlpha = Math.min(1, 0.15 + depth * 1.1);
-                gx.strokeStyle = st.c;
-                gx.lineWidth = 0.4 + depth * 2.2;
-                gx.beginPath(); gx.moveTo(px, py); gx.lineTo(sx, sy); gx.stroke();
-            }
-            gx.globalAlpha = 1;
-            gRaf = requestAnimationFrame(gFrame);
-        }
-
-        function startGateFx() {
-            gResize();
-            var n = gReduce ? 90 : 300;
-            for (var i = 0; i < n; i++) gStars.push(newStar(true));
-            if (gReduce) { gSpeed = gTarget = 0; gFrame(); cancelAnimationFrame(gRaf); }
-            else gRaf = requestAnimationFrame(gFrame);
-
-            window.addEventListener('resize', gResize);
-            gate.addEventListener('pointermove', function (e) {
-                gMx = (e.clientX / window.innerWidth - 0.5) * 2;
-                gMy = (e.clientY / window.innerHeight - 0.5) * 2;
-                if (!gReduce && !entering) {
-                    document.getElementById('gate-card').style.transform =
-                        'rotateY(' + (gMx * 9).toFixed(2) + 'deg) rotateX(' + (-gMy * 7).toFixed(2) + 'deg)';
-                }
-            });
-        }
-
-        /* ---------- boot sequence ---------- */
-        var BOOT = [
-            '> mounting /tech/cyber-lab',
-            '> syncing cinema edits + aura meter',
-            '> calibrating Elo rank engine',
-            '> portal online. welcome, creator.'
-        ];
-        function bootDone() {
-            if (entering) return;
-            gateStatus.textContent = 'Portal ready';
-            enterBtn.classList.add('ready');
-        }
-        function runBoot() {
-            var log = document.getElementById('boot-log'), fill = document.getElementById('boot-fill'), li = 0;
-            if (gReduce) {
-                BOOT.forEach(function (t) { var d = document.createElement('div'); d.className = 'ok'; d.textContent = t; log.appendChild(d); });
-                fill.style.width = '100%'; bootDone(); return;
-            }
-            (function nextLine() {
-                if (entering) return;
-                if (li >= BOOT.length) { bootDone(); return; }
-                var div = document.createElement('div');
-                log.appendChild(div);
-                var txt = BOOT[li], ci = 0;
-                (function typeChar() {
-                    if (entering) return;
-                    if (ci <= txt.length) { div.textContent = txt.slice(0, ci++); setTimeout(typeChar, 13); }
-                    else {
-                        div.classList.add('ok');
-                        li++;
-                        fill.style.width = Math.round(li / BOOT.length * 100) + '%';
-                        setTimeout(nextLine, 150);
-                    }
-                })();
-            })();
-        }
-
-        if (gateIsOpen()) { startGateFx(); runBoot(); }
-
-        enterBtn.addEventListener('click', enterPortal);
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' && gateIsOpen()) {
-                e.preventDefault();
-                enterPortal();
-            }
-        });
-
-        /* =====================================================
-           BACKGROUND: INTERACTIVE CONSTELLATION NETWORK
-           ===================================================== */
-        var canvas = document.getElementById('bg-canvas');
-        var ctx = canvas.getContext('2d');
-        var nodes = [], W = 0, H = 0;
-        var mouse = { x: -9999, y: -9999 };
-        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var rafId = null, resizeTimer = null;
-        var LINK = 135, MOUSE_R = 190;
-
-        function initCanvas() {
-            var dpr = Math.min(window.devicePixelRatio || 1, 2);
-            W = window.innerWidth; H = window.innerHeight;
-            canvas.width = W * dpr; canvas.height = H * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            nodes = [];
-            var count = Math.min(110, Math.floor((W * H) / 14000));
-            for (var i = 0; i < count; i++) {
-                nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45, r: Math.random() * 1.8 + 0.8 });
-            }
-        }
-
-        function renderNet() {
-            ctx.clearRect(0, 0, W, H);
-            var i, j, a, b, dx, dy, d, sp;
-
-            for (i = 0; i < nodes.length; i++) {
-                a = nodes[i];
-                if (!reduceMotion) {
-                    dx = mouse.x - a.x; dy = mouse.y - a.y;
-                    d = Math.sqrt(dx * dx + dy * dy);
-                    if (d < MOUSE_R && d > 1) {
-                        var push = d < 70 ? -0.03 : 0.012;       /* orbit the cursor: repel up close, attract further out */
-                        a.vx += (dx / d) * push; a.vy += (dy / d) * push;
-                    }
-                    sp = Math.sqrt(a.vx * a.vx + a.vy * a.vy);
-                    if (sp > 1.15) { a.vx *= 1.15 / sp; a.vy *= 1.15 / sp; }
-                    a.x += a.vx; a.y += a.vy;
-                    if (a.x < 0 || a.x > W) a.vx *= -1;
-                    if (a.y < 0 || a.y > H) a.vy *= -1;
-                }
-            }
-
-            ctx.lineWidth = 1;
-            for (i = 0; i < nodes.length; i++) {
-                a = nodes[i];
-                for (j = i + 1; j < nodes.length; j++) {
-                    b = nodes[j];
-                    dx = a.x - b.x; dy = a.y - b.y;
-                    if (dx > LINK || dx < -LINK || dy > LINK || dy < -LINK) continue;
-                    d = Math.sqrt(dx * dx + dy * dy);
-                    if (d < LINK) {
-                        ctx.strokeStyle = 'rgba(0,242,254,' + ((1 - d / LINK) * 0.34).toFixed(3) + ')';
-                        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-                    }
-                }
-                dx = a.x - mouse.x; dy = a.y - mouse.y;
-                d = Math.sqrt(dx * dx + dy * dy);
-                if (d < MOUSE_R) {
-                    ctx.strokeStyle = 'rgba(255,30,86,' + ((1 - d / MOUSE_R) * 0.55).toFixed(3) + ')';
-                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-                }
-            }
-
-            ctx.fillStyle = 'rgba(0,242,254,0.85)';
-            for (i = 0; i < nodes.length; i++) {
-                a = nodes[i];
-                ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
-            }
-            if (!reduceMotion) rafId = requestAnimationFrame(renderNet);
-        }
-
-        window.addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-        document.addEventListener('mouseleave', function () { mouse.x = mouse.y = -9999; });
-        window.addEventListener('resize', function () {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(function () { initCanvas(); if (reduceMotion) renderNet(); }, 150);
-        });
-        document.addEventListener('visibilitychange', function () {
-            if (reduceMotion) return;
-            if (document.hidden) cancelAnimationFrame(rafId); else rafId = requestAnimationFrame(renderNet);
-        });
-
-        initCanvas();
-        renderNet();
-
-        /* =====================================================
-           HERO POPUP CARD (hover on desktop, tap/focus on touch + keyboard)
-           ===================================================== */
-        var popupCard = document.getElementById('interactive-popup-card');
-        var popupBadge = document.getElementById('popup-badge');
-        var popupTitle = document.getElementById('popup-title');
-        var popupDesc = document.getElementById('popup-desc');
-        var popupBtn = document.getElementById('popup-btn');
-        var hideTimer = null;
-        var popupUrl = '#';
-
-        function showHoverCard(badge, title, desc, url) {
-            clearTimeout(hideTimer);
-            playSound(2200);
-            popupBadge.textContent = badge;
-            popupTitle.textContent = title;
-            popupDesc.textContent = desc;
-            popupUrl = url;
-            popupCard.classList.add('active');
-        }
-
-        function hideCardNow() {
-            clearTimeout(hideTimer);
-            popupCard.classList.remove('active');
-        }
-
-        function scheduleHide() {
-            clearTimeout(hideTimer);
-            /* 600ms gives the mouse enough time to travel from the word onto the card. */
-            hideTimer = setTimeout(hideCardNow, 600);
-        }
-
-        popupBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            playSound(1900);
-            window.location.href = popupUrl;
-        });
-
-        var tokens = [
-            { id: 'token-tech',   badge: 'WINDOWS TOOLS',   title: 'PC Optimization Lab', desc: 'Access run commands, temp cleaners, and keyboard shortcuts.', url: 'tech/' },
-            { id: 'token-cinema', badge: 'CINEMA HUB',      title: 'Thalapathy Arena',    desc: 'Sub-bass SFX board, aura counters, and Leo Das edits.',        url: 'thalapathycorner/' },
-            { id: 'token-rank',   badge: 'RANKED LEARNING', title: 'TechLearn Arena',     desc: 'Competitive tech puzzles, Elo rating, and unlockable badges.', url: 'learntech/' }
-        ];
-
-        tokens.forEach(function (tk) {
-            var el = document.getElementById(tk.id);
-            var open = function () { showHoverCard(tk.badge, tk.title, tk.desc, tk.url); };
-
-            el.addEventListener('mouseenter', open);
-            el.addEventListener('mouseleave', scheduleHide);
-            el.addEventListener('focus', open);
-            el.addEventListener('click', function (e) { e.stopPropagation(); open(); });
-            el.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-            });
-        });
-
-        popupCard.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
-        popupCard.addEventListener('mouseleave', scheduleHide);
-        popupCard.addEventListener('click', function (e) { e.stopPropagation(); });
-
-        document.addEventListener('click', function (e) {
-            if (!e.target.closest('.interactive-token') && !e.target.closest('#interactive-popup-card')) hideCardNow();
-        });
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') hideCardNow();
-        });
-
-        /* =====================================================
-           SEARCH
-           ===================================================== */
-        var portalCatalog = [
-            { title: 'Clear Gigabytes of Hidden Windows Junk Fast', type: 'fix',   keywords: ['slow', 'lag', 'junk', 'temp', 'cleanmgr', 'c drive', 'storage', 'disk', 'cleanup'], url: 'tech/' },
-            { title: 'Stop copy-pasting emojis on PC - Win + . Shortcut', type: 'fix', keywords: ['emoji', 'symbol', 'shortcut', 'win period', 'keyboard'], url: 'tech/' },
-            { title: 'Windows Run Console & Shortcut Dock', type: 'fix',            keywords: ['mrt', 'resmon', 'perfmon', 'cmd', '%temp%', 'run', 'command'], url: 'tech/' },
-            { title: 'JD vs Leo Das: The Ultimate Clash Edit', type: 'video',       keywords: ['leo', 'das', 'jd', 'master', 'thalapathy', 'vijay', 'edit'], url: 'thalapathycorner/' },
-            { title: 'Cinema SFX Soundboard & Aura Meter', type: 'video',           keywords: ['bass', 'impact', 'stutter', 'aura', 'boost', 'sfx', 'sound'], url: 'thalapathycorner/' },
-            { title: 'Ranked Tech Puzzles & Elo Calibration', type: 'learn',        keywords: ['quiz', 'puzzle', 'elo', 'rating', 'streak', 'rank', 'learn', 'badge'], url: 'learntech/' }
-        ];
-
-        var searchInput = document.getElementById('search-input');
-        var searchDropdown = document.getElementById('search-results');
-        var activeFilter = 'all';
-        var activeIndex = -1;
-
-        function matchesQuery(item, query) {
-            var title = item.title.toLowerCase();
-            /* Every typed word has to match the title or one keyword. */
-            return query.split(/\s+/).every(function (word) {
-                if (title.indexOf(word) !== -1) return true;
-                return item.keywords.some(function (k) { return k.indexOf(word) !== -1 || word.indexOf(k) !== -1; });
-            });
-        }
-
-        function setActiveResult(idx) {
-            var rows = searchDropdown.querySelectorAll('.search-result-item');
-            if (!rows.length) return;
-            activeIndex = (idx + rows.length) % rows.length;
-            rows.forEach(function (r, i) { r.style.background = i === activeIndex ? 'rgba(0, 242, 254, 0.12)' : ''; });
-        }
-
-        function filterSearch() {
-            var query = searchInput.value.trim().toLowerCase();
-            activeIndex = -1;
-
-            if (!query) {
-                searchDropdown.style.display = 'none';
-                return;
-            }
-
-            var matches = portalCatalog.filter(function (item) {
-                var typeMatch = activeFilter === 'all' || item.type === activeFilter;
-                return typeMatch && matchesQuery(item, query);
-            });
-
-            searchDropdown.innerHTML = '';
-
-            if (!matches.length) {
-                var empty = document.createElement('div');
-                empty.style.cssText = 'padding:10px; font-size:0.8rem; color:var(--text-med); text-align:center;';
-                empty.textContent = 'No matching resources found.';
-                searchDropdown.appendChild(empty);
-                searchDropdown.style.display = 'block';
-                return;
-            }
-
-            matches.forEach(function (item) {
-                var row = document.createElement('div');
-                row.className = 'search-result-item';
-                row.setAttribute('role', 'link');
-                row.tabIndex = 0;
-                row.dataset.url = item.url;
-
-                var title = document.createElement('span');
-                title.className = 'result-title';
-                title.textContent = item.title;
-
-                var tag = document.createElement('span');
-                tag.className = 'result-tag';
-                tag.textContent = item.type.toUpperCase();
-
-                row.appendChild(title);
-                row.appendChild(tag);
-                row.addEventListener('click', function () { playSound(1900); window.location.href = item.url; });
-                searchDropdown.appendChild(row);
-            });
-
-            searchDropdown.style.display = 'block';
-        }
-
-        document.querySelectorAll('.search-chip').forEach(function (chip) {
-            chip.addEventListener('click', function () {
-                playSound(1600);
-                document.querySelectorAll('.search-chip').forEach(function (c) { c.classList.remove('active'); });
-                chip.classList.add('active');
-                activeFilter = chip.getAttribute('data-filter');
-                filterSearch();
-            });
-        });
-
-        searchInput.addEventListener('input', filterSearch);
-        searchInput.addEventListener('focus', filterSearch);
-        searchInput.addEventListener('keydown', function (e) {
-            if (e.key === 'ArrowDown') { e.preventDefault(); setActiveResult(activeIndex + 1); }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); setActiveResult(activeIndex - 1); }
-            else if (e.key === 'Enter') {
-                var rows = searchDropdown.querySelectorAll('.search-result-item');
-                if (rows.length) {
-                    e.preventDefault();
-                    var target = rows[activeIndex >= 0 ? activeIndex : 0];
-                    window.location.href = target.dataset.url;
-                }
-            } else if (e.key === 'Escape') {
-                searchDropdown.style.display = 'none';
-                searchInput.blur();
-            }
-        });
-
-        document.addEventListener('click', function (e) {
-            if (!e.target.closest('.search-container')) searchDropdown.style.display = 'none';
-        });
-
-        /* Soft tick on the main navigation buttons. */
-        document.querySelectorAll('.mode-btn, .btn-subscribe').forEach(function (el) {
-            el.addEventListener('click', function () { playSound(1900); });
-        });
-
-        /* =====================================================
-           VISUAL FX: reveal, tilt, cursor glow, progress, typewriter, ticker
-           ===================================================== */
-        document.documentElement.classList.add('js');
-        var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-        /* scroll reveal (class is removed afterwards so it never fights other transforms) */
-        var revealEls = document.querySelectorAll('.search-container, .hero-section, .type-strip, .domain-card, .ticker, .video-card');
-        revealEls.forEach(function (el, i) {
-            el.classList.add('reveal');
-            if (el.classList.contains('domain-card')) el.style.transitionDelay = ((i % 3) * 90) + 'ms';
-        });
-        function showEl(el) {
-            el.classList.add('in');
-            setTimeout(function () { el.classList.remove('reveal', 'in'); el.style.transitionDelay = ''; }, 1100);
-        }
-        if ('IntersectionObserver' in window) {
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (en) { if (en.isIntersecting) { showEl(en.target); io.unobserve(en.target); } });
-            }, { threshold: 0.08 });
-            revealEls.forEach(function (el) { io.observe(el); });
-        } else {
-            revealEls.forEach(function (el) { el.classList.remove('reveal'); });
-        }
-
-        /* 3D tilt + glare on the domain cards */
-        if (canHover && !reduceMotion) {
-            document.querySelectorAll('.domain-card').forEach(function (card) {
-                card.addEventListener('pointerenter', function () { playSound(2300); });
-                card.addEventListener('pointermove', function (e) {
-                    var r = card.getBoundingClientRect();
-                    var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-                    card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
-                    card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
-                    card.style.transform = 'rotateY(' + ((px - 0.5) * 14).toFixed(2) + 'deg) rotateX(' + ((0.5 - py) * 12).toFixed(2) + 'deg) translateZ(10px)';
-                });
-                card.addEventListener('pointerleave', function () { card.style.transform = ''; });
-            });
-        }
-
-        /* soft cursor glow */
-        var glow = document.getElementById('cursor-glow');
-        if (canHover && !reduceMotion) {
-            var gx0 = window.innerWidth / 2, gy0 = window.innerHeight / 2, gtx = gx0, gty = gy0, glowRaf = null;
-            var glowLoop = function () {
-                gx0 += (gtx - gx0) * 0.14; gy0 += (gty - gy0) * 0.14;
-                glow.style.transform = 'translate3d(' + gx0.toFixed(1) + 'px,' + gy0.toFixed(1) + 'px,0)';
-                glowRaf = requestAnimationFrame(glowLoop);
-            };
-            window.addEventListener('pointermove', function (e) {
-                gtx = e.clientX; gty = e.clientY;
-                glow.classList.add('on');
-                if (!glowRaf) glowLoop();
-            }, { passive: true });
-            document.addEventListener('mouseleave', function () { glow.classList.remove('on'); });
-        }
-
-        /* scroll progress bar */
-        var bar = document.getElementById('scroll-progress');
-        function onScrollBar() {
-            var max = document.documentElement.scrollHeight - window.innerHeight;
-            bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0).toFixed(4) + ')';
-        }
-        window.addEventListener('scroll', onScrollBar, { passive: true });
-        onScrollBar();
-
-        /* typewriter */
-        var TYPE_LINES = ['speed up my PC', 'clear hidden C: drive junk', 'feel the Thalapathy aura', 'fix DNS and ping lag', 'level up my Elo rank', 'master Windows shortcuts'];
-        var tsEl = document.getElementById('ts-text');
-        if (reduceMotion) {
-            tsEl.textContent = TYPE_LINES[0];
-        } else {
-            var tl = 0, tc = 0, del = false;
-            (function typeLoop() {
-                var line = TYPE_LINES[tl], delay = del ? 28 : 62;
-                if (!del) { tc++; if (tc === line.length) { del = true; delay = 1500; } }
-                else { tc--; if (tc === 0) { del = false; tl = (tl + 1) % TYPE_LINES.length; delay = 350; } }
-                tsEl.textContent = line.slice(0, tc);
-                setTimeout(typeLoop, delay);
-            })();
-        }
-
-        /* ticker: duplicate the content for a seamless loop */
-        var track = document.getElementById('ticker-track');
-        if (track) track.innerHTML += track.innerHTML;
-    })();
-    </script>
-    <script src="upgrade.js"></script>
-
+<div id="login-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+<canvas id="gate-canvas"></canvas>
+<div id="gate-grid"></div>
+<div class="gate-card" id="gate-card">
+<div class="gate-avatar-wrap"><img class="gate-avatar" src="logo.png" alt="Techie Sagnik" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Techie+Sagnik&background=00f2fe&color=000&bold=true'"></div>
+<h1 id="gate-title">Techie Sagnik</h1>
+<p class="gate-sub">PC fixes, cinema edits and ranked tech puzzles, all in one place.</p>
+<div class="boot-log" id="boot-log" aria-hidden="true"></div>
+<div class="boot-bar" aria-hidden="true"><i id="boot-fill"></i></div>
+<div class="gate-status"><i></i><span id="gate-status-text">Booting portal...</span></div>
+<button type="button" id="enter-portal-btn">Enter Portal</button>
+<p class="gate-hint">or press <kbd>Enter</kbd></p>
+</div>
+<div id="gate-flash"></div>
+</div>
+
+<div id="scroll-progress"></div>
+<div id="aurora"><i></i><i></i><i></i></div>
+<canvas id="bg-canvas"></canvas>
+<div id="cursor-glow"></div>
+
+<div class="portal-container">
+<header class="top-navbar">
+<div class="brand-cluster">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+<img class="brand-avatar" src="logo.png" alt="Techie Sagnik" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Techie+Sagnik&background=00f2fe&color=000&bold=true'">
+<div class="brand-meta"><h2>Techie Sagnik</h2><span id="brand-subtitle">Creator Hub &amp; Knowledge Base</span></div>
+</a>
+</div>
+<div class="nav-actions">
+<a href="about.html" class="sfx-toggle" style="text-decoration:none;display:inline-flex;align-items:center;">About</a>
+<button type="button" class="sfx-toggle" id="sfx-btn">SFX: ON</button>
+<a href="https://www.youtube.com/channel/UC7iDb0g7a62P5tcSEwZeAFA?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-subscribe">Subscribe ➔</a>
+</div>
+</header>
+
+<nav class="mode-switcher">
+<a href="tech/" class="mode-btn">⚡ Cyber &amp; Tech Lab</a>
+<a href="thalapathycorner/" class="mode-btn">🔥 Thalapathy Arena</a>
+<a href="learntech/" class="mode-btn">📚 TechLearn Lab</a>
+</nav>
+
+<div class="search-container">
+<div class="search-box">
+<span style="font-size:1rem;color:var(--text-med);">🔍</span>
+<input type="text" class="search-input" id="search-input" autocomplete="off" placeholder="Search fixes, shortcuts, or cinema edits (e.g. slow, cleanmgr, leo)...">
+<div class="search-chips">
+<button type="button" class="search-chip active" data-filter="all">ALL</button>
+<button type="button" class="search-chip" data-filter="fix">FIXES</button>
+<button type="button" class="search-chip" data-filter="video">VIDEOS</button>
+<button type="button" class="search-chip" data-filter="learn">LEARN</button>
+</div>
+</div>
+<div class="search-results-dropdown" id="search-results"></div>
+</div>
+
+<section class="hero-section">
+<div id="interactive-popup-card">
+<span class="popup-badge" id="popup-badge">QUICK PREVIEW</span>
+<h3 class="popup-title" id="popup-title">Tip Title</h3>
+<p class="popup-desc" id="popup-desc"></p>
+<button type="button" class="popup-btn" id="popup-btn">Open Section ➔</button>
+</div>
+<div class="hero-kicker"><i></i>LIVE · TECH · CINEMA · LEARNING</div>
+<h1 id="hero-headline">Explore <span class="interactive-token" id="token-tech" tabindex="0" role="button">PC Optimizations</span>, Experience <span class="interactive-token" style="color:var(--accent-red);border-bottom-color:var(--accent-red);" id="token-cinema" tabindex="0" role="button">Mass Cinema</span>, and Master <span class="interactive-token" style="color:var(--accent-gold);border-bottom-color:var(--accent-gold);" id="token-rank" tabindex="0" role="button">Ranked Tech</span>.</h1>
+<p style="color:var(--text-med);margin-top:12px;font-size:0.95rem;">Select a dedicated domain below or search the knowledge base for instant fixes!</p>
+</section>
+
+<div class="type-strip" aria-live="off"><span class="ts-label">I want to</span><span class="ts-text" id="ts-text">speed up my PC</span><i class="ts-caret"></i></div>
+
+<section class="domain-grid">
+<a href="tech/" class="domain-card" style="--ac:#00f2fe;--glow:rgba(0,242,254,.28);">
+<div class="dc-body">
+<div class="dc-icon">⚡</div>
+<h3>Cyber &amp; Tech Lab</h3>
+<p>Interactive Windows Run command emulator, keyboard shortcut diagnostics, and disk cleanup guides.</p>
+<div class="dc-chips"><span>6 CLI tools</span><span>6 shortcuts</span><span>Win 11 sim</span></div>
+<div class="dc-cta">ENTER LAB <b>➔</b></div>
+</div>
+</a>
+<a href="thalapathycorner/" class="domain-card" style="--ac:#ff1e56;--glow:rgba(255,30,86,.3);">
+<div class="dc-body">
+<div class="dc-icon">🔥</div>
+<h3>Thalapathy Arena</h3>
+<p>Global community aura meter, instant cinema beat triggers, and high-energy video tributes.</p>
+<div class="dc-chips"><span>Live aura meter</span><span>4 SFX pads</span><span>Edits</span></div>
+<div class="dc-cta">ENTER ARENA <b>➔</b></div>
+</div>
+</a>
+<a href="learntech/" class="domain-card" style="--ac:#ffb703;--glow:rgba(255,183,3,.3);">
+<div class="dc-body">
+<div class="dc-icon">📚</div>
+<h3>TechLearn Lab</h3>
+<p>Competitive Elo rating system, rank calibration, unlockable achievement badges, and interactive modules.</p>
+<div class="dc-chips"><span>Elo ranked</span><span>Badges</span><span>Puzzles</span></div>
+<div class="dc-cta">START PUZZLES <b>➔</b></div>
+</div>
+</a>
+</section>
+
+<div class="ticker" aria-hidden="true">
+<div class="ticker-track" id="ticker-track">
+<span>⚡ sfc /scannow</span><span>🧹 cleanmgr</span><span>⌨️ Win + .</span><span>🔥 Global Aura Meter</span><span>🎬 Cinema SFX</span><span>🏆 Elo Rankings</span><span>🛡️ mrt</span><span>📊 resmon</span><span>📋 Win + V</span><span>🌐 ipconfig /flushdns</span>
+</div>
+</div>
+
+<main class="video-grid" style="margin-top:10px;">
+<article class="video-card">
+<div class="card-top"><span class="badge-tag badge-new">🚀 FEATURED SYSTEM HACK</span><span style="font-family:var(--font-mono);font-size:0.68rem;color:#94a3b8;">HD / SHORTS</span></div>
+<div class="iframe-container"><iframe src="https://www.youtube-nocookie.com/embed/_-SvBNpiF3E" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="Windows Cleanup Guide"></iframe></div>
+<h2 class="video-title">How to Clear Gigabytes of Hidden Windows Junk Fast! 🚀</h2>
+</article>
+<article class="video-card">
+<div class="card-top"><span class="badge-tag badge-popular">🔥 MASS CINEMA EDIT</span><span style="font-family:var(--font-mono);font-size:0.68rem;color:#94a3b8;">9:16 VERTICAL</span></div>
+<div class="iframe-container short"><iframe src="https://www.youtube-nocookie.com/embed/683RsckWKG4" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="JD vs Leo Das"></iframe></div>
+<h2 class="video-title">JD vs Leo Das: The Ultimate Clash ⚔️ Comment Your Fav!</h2>
+</article>
+</main>
+
+<footer>© 2026 TECHIE SAGNIK // OFFICIAL CENTRAL PORTAL</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var sfxEnabled=true;
+var audioCtx=null;
+var sfxBtn=document.getElementById('sfx-btn');
+function ensureAudioContext(){
+try{
+if(!audioCtx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC();}
+if(audioCtx.state==='suspended')audioCtx.resume();
+}catch(e){return null;}
+return audioCtx;
+}
+function playSound(freq){
+freq=freq||1950;
+if(!sfxEnabled)return;
+var ac=ensureAudioContext();if(!ac)return;
+try{
+var t=ac.currentTime;
+var osc=ac.createOscillator();var gain=ac.createGain();
+osc.type='sine';osc.frequency.setValueAtTime(freq,t);osc.frequency.exponentialRampToValueAtTime(1100,t+0.05);
+gain.gain.setValueAtTime(0.0001,t);gain.gain.exponentialRampToValueAtTime(0.09,t+0.005);gain.gain.exponentialRampToValueAtTime(0.0001,t+0.06);
+osc.connect(gain);gain.connect(ac.destination);osc.start(t);osc.stop(t+0.07);
+}catch(e){}
+}
+function playLoginSound(){
+var ac=ensureAudioContext();if(!ac)return;
+try{
+var t0=ac.currentTime+0.02;
+var master=ac.createGain();master.gain.setValueAtTime(0.0001,t0);master.gain.exponentialRampToValueAtTime(0.5,t0+0.05);master.gain.exponentialRampToValueAtTime(0.0001,t0+1.9);
+var comp=ac.createDynamicsCompressor();master.connect(comp);comp.connect(ac.destination);
+var sub=ac.createOscillator();var subGain=ac.createGain();sub.type='sine';sub.frequency.setValueAtTime(70,t0);sub.frequency.exponentialRampToValueAtTime(160,t0+0.5);
+subGain.gain.setValueAtTime(0.0001,t0);subGain.gain.exponentialRampToValueAtTime(0.7,t0+0.08);subGain.gain.exponentialRampToValueAtTime(0.0001,t0+0.7);
+sub.connect(subGain);subGain.connect(master);sub.start(t0);sub.stop(t0+0.75);
+var notes=[523.25,659.25,783.99,1046.5,1318.5];
+notes.forEach(function(f,i){
+var t=t0+0.12+i*0.1;var dur=i===notes.length-1?1.1:0.45;
+[0,6].forEach(function(detune,k){
+var o=ac.createOscillator();var g=ac.createGain();o.type=k===0?'triangle':'sine';o.frequency.value=f;o.detune.value=detune;
+g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(k===0?0.28:0.16,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
+});
+});
+var tS=t0+0.12+(notes.length-1)*0.1;
+var sh=ac.createOscillator();var shGain=ac.createGain();sh.type='sine';sh.frequency.setValueAtTime(2637,tS);sh.frequency.exponentialRampToValueAtTime(3136,tS+0.9);
+shGain.gain.setValueAtTime(0.0001,tS);shGain.gain.exponentialRampToValueAtTime(0.07,tS+0.05);shGain.gain.exponentialRampToValueAtTime(0.0001,tS+1.0);
+sh.connect(shGain);shGain.connect(master);sh.start(tS);sh.stop(tS+1.05);
+}catch(e){}
+}
+window.addEventListener('pointerdown',ensureAudioContext,{once:true});
+window.addEventListener('keydown',ensureAudioContext,{once:true});
+sfxBtn.addEventListener('click',function(){sfxEnabled=!sfxEnabled;sfxBtn.textContent=sfxEnabled?'SFX: ON':'SFX: OFF';sfxBtn.classList.toggle('off',!sfxEnabled);if(sfxEnabled)playSound(1800);});
+
+var gate=document.getElementById('login-gate');
+var enterBtn=document.getElementById('enter-portal-btn');
+var gateStatus=document.getElementById('gate-status-text');
+var entering=false;
+function gateIsOpen(){return document.documentElement.classList.contains('needs-gate')&&!gate.classList.contains('gone');}
+if(gateIsOpen()){document.body.classList.add('gate-locked');setTimeout(function(){try{enterBtn.focus({preventScroll:true});}catch(e){}},50);}
+function enterPortal(){
+if(entering||!gateIsOpen())return;entering=true;
+playLoginSound();
+enterBtn.classList.remove('ready');enterBtn.classList.add('granted');enterBtn.textContent='Access granted';gateStatus.textContent='Welcome back';document.getElementById('boot-fill').style.width='100%';
+try{sessionStorage.setItem('ts_portal_entered','1');}catch(e){}
+if(!gReduce){gTarget=44;document.getElementById('gate-flash').classList.add('go');document.getElementById('gate-card').classList.add('warp');}
+setTimeout(function(){
+gate.classList.add('leaving');document.body.classList.remove('gate-locked');
+setTimeout(function(){gate.classList.add('gone');document.documentElement.classList.remove('needs-gate');cancelAnimationFrame(gRaf);},750);
+},gReduce?400:1100);
+}
+
+var gReduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var gc=document.getElementById('gate-canvas');
+var gx=gc.getContext('2d');
+var gStars=[],gSpeed=0.7,gTarget=0.7,gRaf=null,gMx=0,gMy=0;
+var gColors=['#aef6ff','#ffffff','#ff9bb5','#c4b5fd','#7dd3fc'];
+function newStar(randomZ){return{x:(Math.random()-0.5)*2400,y:(Math.random()-0.5)*2400,z:randomZ?Math.random()*1000+1:1000,c:gColors[(Math.random()*gColors.length)|0]};}
+function gResize(){var dpr=Math.min(window.devicePixelRatio||1,2);gc.width=window.innerWidth*dpr;gc.height=window.innerHeight*dpr;gx.setTransform(dpr,0,0,dpr,0,0);}
+function gFrame(){
+var w=window.innerWidth,h=window.innerHeight;
+var cx=w/2+gMx*50,cy=h/2+gMy*50,f=Math.min(w,h)*0.55;
+gx.clearRect(0,0,w,h);gSpeed+=(gTarget-gSpeed)*0.05;gx.lineCap='round';
+for(var i=0;i<gStars.length;i++){
+var st=gStars[i];var pz=st.z+gSpeed*2.2+1;st.z-=gSpeed;
+if(st.z<1){gStars[i]=newStar(false);continue;}
+var sx=cx+(st.x/st.z)*f,sy=cy+(st.y/st.z)*f;
+var px=cx+(st.x/pz)*f,py=cy+(st.y/pz)*f;
+if(sx<-50||sx>w+50||sy<-50||sy>h+50){gStars[i]=newStar(false);continue;}
+var depth=1-st.z/1000;
+gx.globalAlpha=Math.min(1,0.15+depth*1.1);gx.strokeStyle=st.c;gx.lineWidth=0.4+depth*2.2;
+gx.beginPath();gx.moveTo(px,py);gx.lineTo(sx,sy);gx.stroke();
+}
+gx.globalAlpha=1;gRaf=requestAnimationFrame(gFrame);
+}
+function startGateFx(){
+gResize();
+var n=gReduce?90:300;
+for(var i=0;i<n;i++)gStars.push(newStar(true));
+if(gReduce){gSpeed=gTarget=0;gFrame();cancelAnimationFrame(gRaf);}else gRaf=requestAnimationFrame(gFrame);
+window.addEventListener('resize',gResize);
+gate.addEventListener('pointermove',function(e){
+gMx=(e.clientX/window.innerWidth-0.5)*2;gMy=(e.clientY/window.innerHeight-0.5)*2;
+if(!gReduce&&!entering){document.getElementById('gate-card').style.transform='rotateY('+(gMx*9).toFixed(2)+'deg) rotateX('+(-gMy*7).toFixed(2)+'deg)';}
+});
+}
+var BOOT=['> mounting /tech/cyber-lab','> syncing cinema edits + aura meter','> calibrating Elo rank engine','> portal online. welcome, creator.'];
+function bootDone(){if(entering)return;gateStatus.textContent='Portal ready';enterBtn.classList.add('ready');}
+function runBoot(){
+var log=document.getElementById('boot-log'),fill=document.getElementById('boot-fill'),li=0;
+if(gReduce){BOOT.forEach(function(t){var d=document.createElement('div');d.className='ok';d.textContent=t;log.appendChild(d);});fill.style.width='100%';bootDone();return;}
+(function nextLine(){
+if(entering)return;
+if(li>=BOOT.length){bootDone();return;}
+var div=document.createElement('div');log.appendChild(div);
+var txt=BOOT[li],ci=0;
+(function typeChar(){
+if(entering)return;
+if(ci<=txt.length){div.textContent=txt.slice(0,ci++);setTimeout(typeChar,13);}
+else{div.classList.add('ok');li++;fill.style.width=Math.round(li/BOOT.length*100)+'%';setTimeout(nextLine,150);}
+})();
+})();
+}
+if(gateIsOpen()){startGateFx();runBoot();}
+enterBtn.addEventListener('click',enterPortal);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&gateIsOpen()){e.preventDefault();enterPortal();}});
+
+var canvas=document.getElementById('bg-canvas');
+var ctx=canvas.getContext('2d');
+var nodes=[],W=0,H=0;
+var mouse={x:-9999,y:-9999};
+var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var rafId=null,resizeTimer=null;
+var LINK=135,MOUSE_R=190;
+function initCanvas(){
+var dpr=Math.min(window.devicePixelRatio||1,2);
+W=window.innerWidth;H=window.innerHeight;
+canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+nodes=[];
+var count=Math.min(110,Math.floor((W*H)/14000));
+for(var i=0;i<count;i++){nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*0.45,vy:(Math.random()-0.5)*0.45,r:Math.random()*1.8+0.8});}
+}
+function renderNet(){
+ctx.clearRect(0,0,W,H);
+var i,j,a,b,dx,dy,d,sp;
+for(i=0;i<nodes.length;i++){
+a=nodes[i];
+if(!reduceMotion){
+dx=mouse.x-a.x;dy=mouse.y-a.y;d=Math.sqrt(dx*dx+dy*dy);
+if(d<MOUSE_R&&d>1){var push=d<70?-0.03:0.012;a.vx+=(dx/d)*push;a.vy+=(dy/d)*push;}
+sp=Math.sqrt(a.vx*a.vx+a.vy*a.vy);
+if(sp>1.15){a.vx*=1.15/sp;a.vy*=1.15/sp;}
+a.x+=a.vx;a.y+=a.vy;
+if(a.x<0||a.x>W)a.vx*=-1;
+if(a.y<0||a.y>H)a.vy*=-1;
+}
+}
+ctx.lineWidth=1;
+for(i=0;i<nodes.length;i++){
+a=nodes[i];
+for(j=i+1;j<nodes.length;j++){
+b=nodes[j];dx=a.x-b.x;dy=a.y-b.y;
+if(dx>LINK||dx<-LINK||dy>LINK||dy<-LINK)continue;
+d=Math.sqrt(dx*dx+dy*dy);
+if(d<LINK){ctx.strokeStyle='rgba(0,242,254,'+((1-d/LINK)*0.34).toFixed(3)+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+}
+dx=a.x-mouse.x;dy=a.y-mouse.y;d=Math.sqrt(dx*dx+dy*dy);
+if(d<MOUSE_R){ctx.strokeStyle='rgba(255,30,86,'+((1-d/MOUSE_R)*0.55).toFixed(3)+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();}
+}
+ctx.fillStyle='rgba(0,242,254,0.85)';
+for(i=0;i<nodes.length;i++){a=nodes[i];ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,6.283);ctx.fill();}
+if(!reduceMotion)rafId=requestAnimationFrame(renderNet);
+}
+window.addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY;},{passive:true});
+document.addEventListener('mouseleave',function(){mouse.x=mouse.y=-9999;});
+window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(function(){initCanvas();if(reduceMotion)renderNet();},150);});
+document.addEventListener('visibilitychange',function(){if(reduceMotion)return;if(document.hidden)cancelAnimationFrame(rafId);else rafId=requestAnimationFrame(renderNet);});
+initCanvas();renderNet();
+
+var popupCard=document.getElementById('interactive-popup-card');
+var popupBadge=document.getElementById('popup-badge');
+var popupTitle=document.getElementById('popup-title');
+var popupDesc=document.getElementById('popup-desc');
+var popupBtn=document.getElementById('popup-btn');
+var hideTimer=null;
+var popupUrl='#';
+function showHoverCard(badge,title,desc,url){clearTimeout(hideTimer);playSound(2200);popupBadge.textContent=badge;popupTitle.textContent=title;popupDesc.textContent=desc;popupUrl=url;popupCard.classList.add('active');}
+function hideCardNow(){clearTimeout(hideTimer);popupCard.classList.remove('active');}
+function scheduleHide(){clearTimeout(hideTimer);hideTimer=setTimeout(hideCardNow,600);}
+popupBtn.addEventListener('click',function(e){e.stopPropagation();playSound(1900);window.location.href=popupUrl;});
+var tokens=[
+{id:'token-tech',badge:'WINDOWS TOOLS',title:'PC Optimization Lab',desc:'Access run commands, temp cleaners, and keyboard shortcuts.',url:'tech/'},
+{id:'token-cinema',badge:'CINEMA HUB',title:'Thalapathy Arena',desc:'Sub-bass SFX board, aura counters, and Leo Das edits.',url:'thalapathycorner/'},
+{id:'token-rank',badge:'RANKED LEARNING',title:'TechLearn Arena',desc:'Competitive tech puzzles, Elo rating, and unlockable badges.',url:'learntech/'}
+];
+tokens.forEach(function(tk){
+var el=document.getElementById(tk.id);
+var open=function(){showHoverCard(tk.badge,tk.title,tk.desc,tk.url);};
+el.addEventListener('mouseenter',open);
+el.addEventListener('mouseleave',scheduleHide);
+el.addEventListener('focus',open);
+el.addEventListener('click',function(e){e.stopPropagation();open();});
+el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+});
+popupCard.addEventListener('mouseenter',function(){clearTimeout(hideTimer);});
+popupCard.addEventListener('mouseleave',scheduleHide);
+popupCard.addEventListener('click',function(e){e.stopPropagation();});
+document.addEventListener('click',function(e){if(!e.target.closest('.interactive-token')&&!e.target.closest('#interactive-popup-card'))hideCardNow();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hideCardNow();});
+
+var portalCatalog=[
+{title:'Clear Gigabytes of Hidden Windows Junk Fast',type:'fix',keywords:['slow','lag','junk','temp','cleanmgr','c drive','storage','disk','cleanup'],url:'tech/'},
+{title:'Stop copy-pasting emojis on PC - Win + . Shortcut',type:'fix',keywords:['emoji','symbol','shortcut','win period','keyboard'],url:'tech/'},
+{title:'Windows Run Console & Shortcut Dock',type:'fix',keywords:['mrt','resmon','perfmon','cmd','%temp%','run','command'],url:'tech/'},
+{title:'JD vs Leo Das: The Ultimate Clash Edit',type:'video',keywords:['leo','das','jd','master','thalapathy','vijay','edit'],url:'thalapathycorner/'},
+{title:'Cinema SFX Soundboard & Aura Meter',type:'video',keywords:['bass','impact','stutter','aura','boost','sfx','sound'],url:'thalapathycorner/'},
+{title:'Ranked Tech Puzzles & Elo Calibration',type:'learn',keywords:['quiz','puzzle','elo','rating','streak','rank','learn','badge'],url:'learntech/'}
+];
+var searchInput=document.getElementById('search-input');
+var searchDropdown=document.getElementById('search-results');
+var activeFilter='all';
+var activeIndex=-1;
+function matchesQuery(item,query){
+var title=item.title.toLowerCase();
+return query.split(/\s+/).every(function(word){
+if(title.indexOf(word)!==-1)return true;
+return item.keywords.some(function(k){return k.indexOf(word)!==-1||word.indexOf(k)!==-1;});
+});
+}
+function setActiveResult(idx){
+var rows=searchDropdown.querySelectorAll('.search-result-item');
+if(!rows.length)return;
+activeIndex=(idx+rows.length)%rows.length;
+rows.forEach(function(r,i){r.style.background=i===activeIndex?'rgba(0, 242, 254, 0.12)':'';});
+}
+function filterSearch(){
+var query=searchInput.value.trim().toLowerCase();
+activeIndex=-1;
+if(!query){searchDropdown.style.display='none';return;}
+var matches=portalCatalog.filter(function(item){var typeMatch=activeFilter==='all'||item.type===activeFilter;return typeMatch&&matchesQuery(item,query);});
+searchDropdown.innerHTML='';
+if(!matches.length){
+var empty=document.createElement('div');
+empty.style.cssText='padding:10px;font-size:0.8rem;color:var(--text-med);text-align:center;';
+empty.textContent='No matching resources found.';
+searchDropdown.appendChild(empty);searchDropdown.style.display='block';return;
+}
+matches.forEach(function(item){
+var row=document.createElement('div');
+row.className='search-result-item';row.setAttribute('role','link');row.tabIndex=0;row.dataset.url=item.url;
+var title=document.createElement('span');title.className='result-title';title.textContent=item.title;
+var tag=document.createElement('span');tag.className='result-tag';tag.textContent=item.type.toUpperCase();
+row.appendChild(title);row.appendChild(tag);
+row.addEventListener('click',function(){playSound(1900);window.location.href=item.url;});
+searchDropdown.appendChild(row);
+});
+searchDropdown.style.display='block';
+}
+document.querySelectorAll('.search-chip').forEach(function(chip){
+chip.addEventListener('click',function(){
+playSound(1600);
+document.querySelectorAll('.search-chip').forEach(function(c){c.classList.remove('active');});
+chip.classList.add('active');activeFilter=chip.getAttribute('data-filter');filterSearch();
+});
+});
+searchInput.addEventListener('input',filterSearch);
+searchInput.addEventListener('focus',filterSearch);
+searchInput.addEventListener('keydown',function(e){
+if(e.key==='ArrowDown'){e.preventDefault();setActiveResult(activeIndex+1);}
+else if(e.key==='ArrowUp'){e.preventDefault();setActiveResult(activeIndex-1);}
+else if(e.key==='Enter'){
+var rows=searchDropdown.querySelectorAll('.search-result-item');
+if(rows.length){e.preventDefault();var target=rows[activeIndex>=0?activeIndex:0];window.location.href=target.dataset.url;}
+}else if(e.key==='Escape'){searchDropdown.style.display='none';searchInput.blur();}
+});
+document.addEventListener('click',function(e){if(!e.target.closest('.search-container'))searchDropdown.style.display='none';});
+document.querySelectorAll('.mode-btn, .btn-subscribe').forEach(function(el){el.addEventListener('click',function(){playSound(1900);});});
+
+document.documentElement.classList.add('js');
+var canHover=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+var revealEls=document.querySelectorAll('.search-container, .hero-section, .type-strip, .domain-card, .ticker, .video-card');
+revealEls.forEach(function(el,i){el.classList.add('reveal');if(el.classList.contains('domain-card'))el.style.transitionDelay=((i%3)*90)+'ms';});
+function showEl(el){el.classList.add('in');setTimeout(function(){el.classList.remove('reveal','in');el.style.transitionDelay='';},1100);}
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){showEl(en.target);io.unobserve(en.target);}});},{threshold:0.08});
+revealEls.forEach(function(el){io.observe(el);});
+}else{revealEls.forEach(function(el){el.classList.remove('reveal');});}
+
+if(canHover&&!reduceMotion){
+document.querySelectorAll('.domain-card').forEach(function(card){
+card.addEventListener('pointerenter',function(){playSound(2300);});
+card.addEventListener('pointermove',function(e){
+var r=card.getBoundingClientRect();
+var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+card.style.setProperty('--gx',(px*100).toFixed(1)+'%');
+card.style.setProperty('--gy',(py*100).toFixed(1)+'%');
+card.style.transform='rotateY('+((px-0.5)*14).toFixed(2)+'deg) rotateX('+((0.5-py)*12).toFixed(2)+'deg) translateZ(10px)';
+});
+card.addEventListener('pointerleave',function(){card.style.transform='';});
+});
+}
+
+var glow=document.getElementById('cursor-glow');
+if(canHover&&!reduceMotion){
+var gx0=window.innerWidth/2,gy0=window.innerHeight/2,gtx=gx0,gty=gy0,glowRaf=null;
+var glowLoop=function(){
+gx0+=(gtx-gx0)*0.14;gy0+=(gty-gy0)*0.14;
+glow.style.transform='translate3d('+gx0.toFixed(1)+'px,'+gy0.toFixed(1)+'px,0)';
+glowRaf=requestAnimationFrame(glowLoop);
+};
+window.addEventListener('pointermove',function(e){gtx=e.clientX;gty=e.clientY;glow.classList.add('on');if(!glowRaf)glowLoop();},{passive:true});
+document.addEventListener('mouseleave',function(){glow.classList.remove('on');});
+}
+
+var bar=document.getElementById('scroll-progress');
+function onScrollBar(){
+var max=document.documentElement.scrollHeight-window.innerHeight;
+bar.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0).toFixed(4)+')';
+}
+window.addEventListener('scroll',onScrollBar,{passive:true});
+onScrollBar();
+
+var TYPE_LINES=['speed up my PC','clear hidden C: drive junk','feel the Thalapathy aura','fix DNS and ping lag','level up my Elo rank','master Windows shortcuts'];
+var tsEl=document.getElementById('ts-text');
+if(reduceMotion){tsEl.textContent=TYPE_LINES[0];}
+else{
+var tl=0,tc=0,del=false;
+(function typeLoop(){
+var line=TYPE_LINES[tl],delay=del?28:62;
+if(!del){tc++;if(tc===line.length){del=true;delay=1500;}}
+else{tc--;if(tc===0){del=false;tl=(tl+1)%TYPE_LINES.length;delay=350;}}
+tsEl.textContent=line.slice(0,tc);
+setTimeout(typeLoop,delay);
+})();
+}
+
+var track=document.getElementById('ticker-track');
+if(track)track.innerHTML+=track.innerHTML;
+})();
+</script>
+<script src="upgrade.js"></script>
 </body>
 </html>
