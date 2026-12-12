@@ -36,7 +36,7 @@ img{max-width:100%}
 .brand-avatar{width:52px;height:52px;flex-shrink:0;border-radius:50%;object-fit:cover;border:2px solid rgba(0,242,254,.55);background:#0b1220;box-shadow:0 0 22px rgba(0,242,254,.35)}
 .brand-meta{min-width:0}
 .brand-meta h2{margin:0;font-size:1.18rem;line-height:1.1;font-weight:800;letter-spacing:.01em;color:#fff;background:linear-gradient(90deg,#fff,#00f2fe 45%,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-#brand-subtitle{display:block;min-height:1em;margin-top:4px;font-family:var(--font-mono);font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-med)}
+#brand-subtitle{display:block;min-height:1em;margin-top:4px;font-family:var(--font-mono);font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-med);transition:opacity .3s ease}
 .nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .sfx-toggle{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:999px;border:1px solid rgba(0,242,254,.35);background:rgba(0,242,254,.07);color:#a5f3fc;font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease,background .18s ease}
 .sfx-toggle:hover{transform:translateY(-1px);border-color:rgba(0,242,254,.8);box-shadow:0 0 18px rgba(0,242,254,.28);color:#fff}
@@ -85,6 +85,52 @@ img{max-width:100%}
 .iframe-container iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
 .video-title{margin:0;padding:16px 18px 18px;color:#fff;font-size:1.05rem;font-weight:700;line-height:1.35}
 .portal-container>footer{margin-top:28px;padding:26px 10px 8px;border-top:1px solid rgba(255,255,255,.07);color:var(--text-dim);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-align:center}
+.stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;width:min(1180px,100%);margin:8px auto 4px}
+.stat-card{padding:18px 12px;border-radius:16px;border:1px solid var(--panel-border);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.stat-num{font-family:var(--font-mono);font-size:1.6rem;font-weight:700;line-height:1;background:linear-gradient(90deg,#00f2fe,#a78bfa,#ff4d6d);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.stat-label{margin-top:6px;color:var(--text-med);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.cmd-section{width:min(920px,100%);margin:36px auto 10px;padding:0 2px;transition:width .35s ease}
+.cmd-section.is-max{width:min(1180px,100%)}
+.cmd-heading{text-align:center;margin-bottom:18px}
+.cmd-heading h2{margin:0 0 8px;color:#fff;font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;letter-spacing:-.02em}
+.cmd-heading p{margin:0;color:var(--text-med);font-size:.95rem}
+.cmd-window{--cmd-fg:#cccccc;overflow:hidden;border-radius:8px;border:1px solid #454545;background:#0c0c0c;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(0,242,254,.08),0 0 45px rgba(0,242,254,.07);text-align:left}
+.cmd-window.theme-green{--cmd-fg:#3dff73}
+.cmd-window.theme-cyan{--cmd-fg:#38e1ff}
+.cmd-window.theme-red{--cmd-fg:#ff6b6b}
+.cmd-window.theme-yellow{--cmd-fg:#ffd60a}
+.cmd-window.theme-white{--cmd-fg:#f2f2f2}
+.cmd-titlebar{display:flex;align-items:stretch;justify-content:space-between;height:36px;background:#000;color:#e6e6e6;font-family:'Segoe UI',system-ui,sans-serif;font-size:12.5px;user-select:none}
+.cmd-title-left{display:flex;align-items:center;gap:8px;min-width:0;padding-left:10px}
+.cmd-icon{width:18px;height:18px;flex-shrink:0;display:grid;place-items:center;background:#000;border:1px solid #5a5a5a;color:#fff;font-family:Consolas,'Courier New',monospace;font-size:10px;font-weight:700;line-height:1}
+.cmd-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd-controls{display:flex;margin-left:auto;flex-shrink:0}
+.cmd-control{width:46px;height:36px;display:grid;place-items:center;background:transparent;border:0;color:#e6e6e6;cursor:pointer;font-size:13px;line-height:1;transition:background .15s ease}
+.cmd-control:hover{background:#2b2b2b}
+.cmd-close:hover{background:#e81123;color:#fff}
+.cmd-screen{height:330px;overflow-y:auto;padding:14px 16px 10px;background:#0c0c0c;color:var(--cmd-fg);font-family:Consolas,'Cascadia Mono','Courier New',monospace;font-size:15px;line-height:1.38;white-space:pre-wrap;word-break:break-word}
+.cmd-screen::-webkit-scrollbar{width:10px}
+.cmd-screen::-webkit-scrollbar-track{background:#0c0c0c}
+.cmd-screen::-webkit-scrollbar-thumb{background:#3a3a3a;border:2px solid #0c0c0c;border-radius:99px}
+.cmd-line{white-space:pre-wrap}
+.cmd-input-row{display:flex;align-items:flex-start;background:#0c0c0c;color:var(--cmd-fg);font-family:Consolas,'Cascadia Mono','Courier New',monospace;font-size:15px;line-height:1.38;padding:0 16px 16px}
+.cmd-prompt{white-space:nowrap;cursor:text}
+#cmd-input{flex:1;min-width:0;padding:0;border:0;outline:none;background:transparent;color:var(--cmd-fg);font:inherit;caret-color:var(--cmd-fg)}
+#cmd-input:disabled{opacity:.55}
+.cmd-window.is-min .cmd-screen,.cmd-window.is-min .cmd-input-row{display:none}
+.cmd-window.is-closed{display:none}
+.cmd-section.is-max .cmd-screen{height:56vh;min-height:380px}
+.cmd-reopen{display:none;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:16px;border:1px dashed rgba(0,242,254,.4);border-radius:8px;background:rgba(0,0,0,.55);color:#cccccc;font-family:var(--font-mono);font-size:.82rem;text-align:center}
+.cmd-reopen.show{display:flex}
+.cmd-reopen-btn{padding:9px 14px;border-radius:8px;border:1px solid rgba(0,242,254,.45);background:#000;color:#fff;font-family:var(--font-mono);font-size:.78rem;font-weight:700;cursor:pointer;transition:background .18s ease,transform .18s ease}
+.cmd-reopen-btn:hover{background:#1d1d1d;transform:translateY(-1px)}
+.cmd-quick{margin-top:16px}
+.cmd-quick-label{margin-bottom:9px;color:var(--text-dim);font-family:var(--font-mono);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.cmd-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.cmd-chip{padding:7px 10px;border-radius:8px;border:1px solid rgba(0,242,254,.28);background:rgba(0,242,254,.06);color:#a5f3fc;font-family:var(--font-mono);font-size:.72rem;cursor:pointer;transition:transform .16s ease,background .16s ease,color .16s ease,border-color .16s ease}
+.cmd-chip:hover{transform:translateY(-2px);border-color:rgba(0,242,254,.8);background:#00f2fe;color:#021014}
+.cmd-chip:active{transform:translateY(0) scale(.97)}
+.cmd-note{margin:10px 0 0;color:var(--text-dim);font-family:var(--font-mono);font-size:.76rem;text-align:center}
 @media(max-width:760px){
 .portal-container{width:calc(100% - 24px);padding-top:14px}
 .top-navbar{justify-content:center}
@@ -95,6 +141,9 @@ img{max-width:100%}
 .hero-section{padding:46px 4px 24px}
 #interactive-popup-card{top:0;right:8px;left:8px;width:auto}
 .video-grid{grid-template-columns:1fr}
+.cmd-screen{height:300px;font-size:14px}
+.cmd-input-row{font-size:14px}
+.cmd-control{width:40px}
 }
 @media(max-width:640px){
 .search-box{padding:11px}
@@ -109,6 +158,10 @@ img{max-width:100%}
 .mode-btn{flex-basis:100%}
 .iframe-container.short{width:min(100%,270px)}
 .video-title{font-size:.98rem}
+.cmd-titlebar{font-size:12px}
+.cmd-control{width:38px}
+.cmd-screen{height:280px;padding:12px}
+.cmd-input-row{padding:0 12px 12px}
 }
 #bg-canvas{position:fixed!important;inset:0;width:100vw;height:100vh;z-index:0!important;pointer-events:none!important}
 .top-navbar a,.top-navbar button,.mode-btn,.search-chip,.popup-btn,.interactive-token{cursor:pointer}
@@ -284,7 +337,7 @@ html:not(.needs-gate) #login-gate{display:none}
 <div class="dc-icon">⚡</div>
 <h3>Cyber &amp; Tech Lab</h3>
 <p>Interactive Windows Run command emulator, keyboard shortcut diagnostics, and disk cleanup guides.</p>
-<div class="dc-chips"><span>6 CLI tools</span><span>6 shortcuts</span><span>Win 11 sim</span></div>
+<div class="dc-chips"><span>20+ CMD commands</span><span>6 shortcuts</span><span>Win 11 sim</span></div>
 <div class="dc-cta">ENTER LAB <b>➔</b></div>
 </div>
 </a>
@@ -306,6 +359,47 @@ html:not(.needs-gate) #login-gate{display:none}
 <div class="dc-cta">START PUZZLES <b>➔</b></div>
 </div>
 </a>
+</section>
+
+<section class="stats-strip" aria-label="Portal statistics">
+<div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Dedicated hubs</div></div>
+<div class="stat-card"><div class="stat-num">20+</div><div class="stat-label">Windows commands</div></div>
+<div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Shortcuts</div></div>
+<div class="stat-card"><div class="stat-num">4</div><div class="stat-label">SFX pads</div></div>
+</section>
+
+<section class="cmd-section" id="cmd-section">
+<div class="cmd-heading">
+<h2>Try a Windows command</h2>
+<p>A safe simulator. Nothing runs on your PC. Type a command or tap one.</p>
+</div>
+<div class="cmd-window" id="cmd-window">
+<div class="cmd-titlebar">
+<div class="cmd-title-left"><span class="cmd-icon">&gt;_</span><span class="cmd-title" id="cmd-title-text">Command Prompt</span></div>
+<div class="cmd-controls">
+<button type="button" class="cmd-control" id="cmd-min" aria-label="Minimize" title="Minimize">─</button>
+<button type="button" class="cmd-control" id="cmd-max" aria-label="Maximize" title="Maximize">□</button>
+<button type="button" class="cmd-control cmd-close" id="cmd-close" aria-label="Close" title="Close">✕</button>
+</div>
+</div>
+<div class="cmd-screen" id="cmd-output" aria-live="polite">
+<div class="cmd-line">Microsoft Windows [Version 10.0.22631.4890]</div>
+<div class="cmd-line">(c) Microsoft Corporation. All rights reserved.</div>
+<div class="cmd-line">&nbsp;</div>
+<div class="cmd-line">Techie Sagnik Run simulator. Type help to begin.</div>
+<div class="cmd-line">&nbsp;</div>
+</div>
+<form class="cmd-input-row" id="cmd-form" autocomplete="off">
+<label class="cmd-prompt" id="cmd-prompt-label" for="cmd-input">C:\Users\TechieSagnik&gt;</label>
+<input id="cmd-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command Prompt input">
+</form>
+</div>
+<div class="cmd-reopen" id="cmd-reopen"><span>Command Prompt was closed.</span><button type="button" class="cmd-reopen-btn" id="cmd-reopen-btn">Reopen Command Prompt</button></div>
+<div class="cmd-quick">
+<div class="cmd-quick-label">Tap a command</div>
+<div class="cmd-chips" id="cmd-chips"></div>
+</div>
+<p class="cmd-note">Safe simulator only. Nothing runs on your PC. Try color 0a, aura and tree.</p>
 </section>
 
 <div class="ticker" aria-hidden="true">
@@ -609,7 +703,7 @@ document.querySelectorAll('.mode-btn, .btn-subscribe').forEach(function(el){el.a
 
 document.documentElement.classList.add('js');
 var canHover=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-var revealEls=document.querySelectorAll('.search-container, .hero-section, .type-strip, .domain-card, .ticker, .video-card');
+var revealEls=document.querySelectorAll('.search-container, .hero-section, .type-strip, .domain-card, .ticker, .video-card, .stats-strip, .cmd-section');
 revealEls.forEach(function(el,i){el.classList.add('reveal');if(el.classList.contains('domain-card'))el.style.transitionDelay=((i%3)*90)+'ms';});
 function showEl(el){el.classList.add('in');setTimeout(function(){el.classList.remove('reveal','in');el.style.transitionDelay='';},1100);}
 if('IntersectionObserver' in window){
@@ -665,10 +759,322 @@ setTimeout(typeLoop,delay);
 })();
 }
 
+/* Brand subtitle rotator */
+var brandSub=document.getElementById('brand-subtitle');
+if(brandSub&&!reduceMotion){
+var SUBS=['Creator Hub & Knowledge Base','PC Optimization Specialist','Thalapathy Cinema Hub','Ranked Tech Lab'];
+var subI=0;
+setInterval(function(){
+brandSub.style.opacity='0';
+setTimeout(function(){subI=(subI+1)%SUBS.length;brandSub.textContent=SUBS[subI];brandSub.style.opacity='1';},320);
+},3800);
+}
+
+/* ================= CMD SIMULATOR ================= */
+var cmdWindow=document.getElementById('cmd-window');
+var cmdSection=document.getElementById('cmd-section');
+var cmdOutput=document.getElementById('cmd-output');
+var cmdForm=document.getElementById('cmd-form');
+var cmdInput=document.getElementById('cmd-input');
+var cmdPromptLabel=document.getElementById('cmd-prompt-label');
+var cmdTitleText=document.getElementById('cmd-title-text');
+var cmdMinBtn=document.getElementById('cmd-min');
+var cmdMaxBtn=document.getElementById('cmd-max');
+var cmdCloseBtn=document.getElementById('cmd-close');
+var cmdReopen=document.getElementById('cmd-reopen');
+var cmdReopenBtn=document.getElementById('cmd-reopen-btn');
+var cmdChipsBox=document.getElementById('cmd-chips');
+var CMD_PROMPT='C:\\Users\\TechieSagnik>';
+var cmdBusy=false;
+var cmdHistory=[];
+var cmdHistIdx=-1;
+
+function cmdPrint(text){
+var div=document.createElement('div');
+div.className='cmd-line';
+div.textContent=text===''?' ':text;
+cmdOutput.appendChild(div);
+cmdOutput.scrollTop=cmdOutput.scrollHeight;
+}
+function cmdPrintBlock(block){
+String(block).split('\n').forEach(function(line){cmdPrint(line);});
+}
+function cmdBanner(){
+cmdPrint('Microsoft Windows [Version 10.0.22631.4890]');
+cmdPrint('(c) Microsoft Corporation. All rights reserved.');
+cmdPrint('');
+cmdPrint('Techie Sagnik Run simulator. Type help to begin.');
+cmdPrint('');
+}
+function cmdWait(ms){return new Promise(function(res){setTimeout(res,reduceMotion?0:ms);});}
+
+var BRAND_OUT='TECHIE SAGNIK // COMMAND LAB\nWindows fixes. Cinema edits. Ranked learning.\nType help to see every simulated command.';
+var CMD={
+'help':'Available simulated commands:\n\nSystem:   help, ver, whoami, hostname, systeminfo, tasklist, dir, tree, cls\nNetwork:  ipconfig, ipconfig /all, ipconfig /flushdns, ping 8.8.8.8, nslookup, netstat, tracert\nRepair:   sfc /scannow, dism /online /cleanup-image /restorehealth, chkdsk, cleanmgr, %temp%, mrt\nTools:    resmon, perfmon, msconfig, taskmgr, devmgmt.msc, services.msc, eventvwr, compmgmt.msc\nMore:     ncpa.cpl, appwiz.cpl, control, driverquery, powercfg, diskpart, notepad, calc, powershell\nFun:      color 0a, color 07, title Hello, echo your text, aura, leo, techie, exit',
+'ver':'Microsoft Windows [Version 10.0.22631.4890]\n(c) Microsoft Corporation. All rights reserved.\n\nTechie Sagnik simulator build 2.4',
+'whoami':'desktop-techiesagnik\\sagnik',
+'hostname':'TECHIE-SAGNIK',
+'systeminfo':'Host Name:                 TECHIE-SAGNIK\nOS Name:                   Microsoft Windows 11 Pro\nOS Version:                10.0.22631 N/A Build 22631\nSystem Type:               x64-based PC\nProcessor(s):              1 Processor(s) Installed.\nTotal Physical Memory:     16,384 MB\nAvailable Physical Memory: 9,842 MB\n\nSimulator values only. Nothing was scanned on your PC.',
+'dir':' Volume in drive C is Windows-SSD\n Volume Serial Number is 7A3B-9C21\n\n Directory of C:\\Users\\TechieSagnik\n\n01/01/2026  10:00 AM    <DIR>          Desktop\n01/01/2026  10:00 AM    <DIR>          Documents\n01/01/2026  10:00 AM    <DIR>          Downloads\n01/01/2026  10:00 AM    <DIR>          Pictures\n01/01/2026  10:00 AM    <DIR>          Videos\n               0 File(s)                0 bytes\n               5 Dir(s)  128,440,000,000 bytes free',
+'tree':'Folder PATH listing for volume Windows-SSD\nVolume serial number is 7A3B-9C21\nC:\\USERS\\TECHIESAGNIK\n├── Desktop\n├── Documents\n│   └── Projects\n├── Downloads\n├── Pictures\n└── Videos\n    └── Thalapathy Edits',
+'ipconfig':'\nWireless LAN adapter Wi-Fi:\n\n   Connection-specific DNS Suffix  . : home\n   IPv4 Address. . . . . . . . . . . : 192.168.1.42\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1',
+'ipconfig /all':'\nWireless LAN adapter Wi-Fi:\n\n   Connection-specific DNS Suffix  . : home\n   Description . . . . . . . . . . . : Intel Wireless-AC 9560\n   Physical Address. . . . . . . . . : 8C-3B-AD-42-19-7F\n   DHCP Enabled. . . . . . . . . . . : Yes\n   IPv4 Address. . . . . . . . . . . : 192.168.1.42(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Lease Obtained. . . . . . . . . . : Today\n   Default Gateway . . . . . . . . . : 192.168.1.1\n   DNS Servers . . . . . . . . . . . : 1.1.1.1\n                                       8.8.8.8',
+'ipconfig /flushdns':'\nWindows IP Configuration\n\nSuccessfully flushed the DNS Resolver Cache.',
+'ipconfig /release':'\nWireless LAN adapter Wi-Fi:\n\n   Connection-specific DNS Suffix  . : home\n   IPv4 Address. . . . . . . . . . . : 0.0.0.0\n\nSimulator only. Your real connection was not changed.',
+'ipconfig /renew':'\nWireless LAN adapter Wi-Fi:\n\n   Connection-specific DNS Suffix  . : home\n   IPv4 Address. . . . . . . . . . . : 192.168.1.42\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1\n\nSimulator only. Your real connection was not changed.',
+'nslookup':'Server:  one.one.one.one\nAddress: 1.1.1.1\n\nNon-authoritative answer:\nName:    google.com\nAddress: 142.250.72.14',
+'netstat':'\nActive Connections\n\n  Proto  Local Address          Foreign Address        State\n  TCP    192.168.1.42:53211     142.250.72.14:443      ESTABLISHED\n  TCP    127.0.0.1:5040         127.0.0.1:5040         LISTENING\n  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING\n  UDP    0.0.0.0:53             *:*',
+'tracert':'\nTracing route to 8.8.8.8 over a maximum of 30 hops:\n\n  1     2 ms     1 ms     2 ms  192.168.1.1\n  2     8 ms     7 ms     9 ms  10.20.0.1\n  3    14 ms    13 ms    15 ms  72.14.200.1\n  4    18 ms    17 ms    19 ms  8.8.8.8\n\nTrace complete. Simulator route only.',
+'tasklist':'\nImage Name                     PID Session Name        Session#    Mem Usage\n========================= ======== ================ =========== ============\nSystem Idle Process              0 Services                   0          8 K\nSystem                           4 Services                   0      1,420 K\nchrome.exe                    8120 Console                    1    642,180 K\ncmd.exe                       3912 Console                    1      6,204 K\nnotepad.exe                   5540 Console                    1     18,760 K',
+'driverquery':'\nModule Name  Display Name      Driver Type   Start Mode\n============ ================= ============= ==========\nACPI         Microsoft ACPI    Kernel        Boot\niaStorVD     Intel Chipset SATA Kernel        Boot\nNetwtw10     Intel Wi-Fi 6     Kernel        Manual\nnvlddmkm     NVIDIA Graphics   Kernel        Manual',
+'powercfg':'\nComponent: Battery 1\nName: TechieSagnik Battery\nManufacturer: SIMULATED\nCycle Count: 214\nRecent battery health estimate: 87%',
+'cleanmgr':'Disk Cleanup opens and lists temporary files, thumbnails and the Recycle Bin.\nTick what you want to remove, then press OK.\n\nSimulator only. Disk Cleanup was not opened on your PC.',
+'%temp%':'Opens your temporary files folder.\nDelete what you can. Skip any file marked as in use.',
+'mrt':'Microsoft Malicious Software Removal Tool opens.\nIt scans for specific prevalent malware families.\n\nSimulator only. Nothing was scanned on your PC.',
+'resmon':'Resource Monitor opens.\nWatch CPU, Memory, Disk and Network in real time to find what is using your PC.',
+'perfmon':'Performance Monitor opens.\nUse it to watch CPU, memory, disk and network counters over time.',
+'msconfig':'System Configuration opens.\nUse Startup and Services tabs carefully. Do not disable unknown drivers.',
+'taskmgr':'Task Manager opens.\nCheck Processes first. End a task only if you are sure what it is.',
+'devmgmt.msc':'Device Manager opens.\nLook for yellow warning icons if a driver looks broken.',
+'services.msc':'Services opens.\nLeave most services on Automatic unless you know the service well.',
+'eventvwr':'Event Viewer opens.\nCheck Windows Logs, then System and Application, for errors near the problem time.',
+'compmgmt.msc':'Computer Management opens.\nIncludes Event Viewer, Device Manager, Disk Management and more.',
+'ncpa.cpl':'Network Connections opens.\nRight-click your Wi-Fi or Ethernet adapter for Status, Disable or Properties.',
+'appwiz.cpl':'Programs and Features opens.\nUninstall apps you no longer use to free space.',
+'control':'Control Panel opens on a real Windows PC.\nSimulator only here.',
+'notepad':'Notepad would open on a real Windows PC.\nSimulator only here. Try echo hello > note.txt in real CMD.',
+'calc':'Calculator would open on a real Windows PC.\nSimulator only here.',
+'explorer':'File Explorer would open on a real Windows PC.\nSimulator only here.',
+'powershell':'Windows PowerShell would open on a real Windows PC.\nThis simulator stays in Command Prompt mode.',
+'cmd':'You are already in Command Prompt.\nThis window is a safe simulator, so no new window was opened.',
+'regedit':'Registry Editor would open on a real PC.\nWarning: never edit the registry without a backup. Simulator only here.',
+'shutdown':'Blocked in the simulator for safety.\nNo shutdown was started. On a real PC, shutdown /s is powerful, so be careful.',
+'diskpart':'DiskPart is a powerful disk tool on a real PC.\nSimulator only here. Nothing was changed. Type exit inside real DiskPart to leave it.',
+'assoc':'Associate file extensions with program types:\n.txt=txtfile\n.jpg=jpegfile\n.mp3=mp3file\n.html=htmlfile',
+'path':'PATH=C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\',
+'set':'CMDX=TechieSagnik\nOS=Windows_NT\nPROCESSOR_ARCHITECTURE=AMD64\nUSERPROFILE=C:\\Users\\TechieSagnik\nTEMP=C:\\Users\\TECHIE~1\\AppData\\Local\\Temp',
+'aura':'THALAPATHY AURA METER\n\nLeo Das aura ......... ██████████ 100%\nJD entry aura ........ ██████████ 100%\nGlobal aura tonight .. THERMAL LEVEL\n\nMass mode activated.',
+'leo':'Leo Das entry soon...\nCinema SFX kit ready.\nComment your favourite Leo dialogue in the arena.',
+'techie':BRAND_OUT,
+'sagnik':BRAND_OUT
+};
+
+var CMD_ASYNC={
+'sfc /scannow':{delay:430,lines:['\nBeginning system scan. This process will take some time.','Verification 100% complete.','','Windows Resource Protection did not find any integrity violations.','Tip: run it from an administrator Command Prompt on your real PC.']},
+'sfc':{delay:430,lines:['\nBeginning system scan. This process will take some time.','Verification 100% complete.','','Windows Resource Protection did not find any integrity violations.','Tip: run it from an administrator Command Prompt on your real PC.']},
+'dism /online /cleanup-image /restorehealth':{delay:420,lines:['\nDeployment Image Servicing and Management tool','Version: 10.0.22631.1','','The restore operation completed successfully.','The operation completed successfully. (Simulator: no files were changed.)']},
+'dism /online /cleanup-image /checkhealth':{delay:360,lines:['\nDeployment Image Servicing and Management tool','The component store is repairable.','The operation completed successfully. (Simulator)']},
+'chkdsk':{delay:380,lines:['\nChecking file system on C:','Windows has scanned the file system and found no problems. (Simulator)','No further action is required.']},
+'chkdsk c:':{delay:380,lines:['\nChecking file system on C:','Windows has scanned the file system and found no problems. (Simulator)','No further action is required.']}
+};
+
+var CMD_CHIPS=['help','dir','tree','sfc /scannow','cleanmgr','%temp%','DISM /Online /Cleanup-Image /RestoreHealth','ipconfig','ipconfig /flushdns','ping 8.8.8.8','msconfig','taskmgr','resmon','perfmon','mrt','devmgmt.msc','services.msc','systeminfo','tasklist','netstat','whoami','hostname','color 0a','color 07','aura','cls'];
+var CMD_DYNAMIC=['ping','echo','color','title','date','time','cls','clear','exit'];
+
+function cmdKnownKeys(){
+return Object.keys(CMD).concat(Object.keys(CMD_ASYNC),CMD_DYNAMIC);
+}
+function cmdSuggest(word){
+var first=word.split(' ')[0];
+var keys=cmdKnownKeys();
+var found=keys.find(function(k){return k.indexOf(first)===0&&k!==word;});
+if(found)return found;
+if(first.length>2)found=keys.find(function(k){return k.indexOf(first)!==-1;});
+return found||'';
+}
+function cmdCloseWindow(){
+cmdWindow.classList.add('is-closed');
+cmdReopen.classList.add('show');
+playSound(1500);
+}
+function cmdReopenWindow(){
+cmdWindow.classList.remove('is-closed');
+cmdReopen.classList.remove('show');
+cmdOutput.innerHTML='';
+cmdBanner();
+playSound(2100);
+cmdInput.focus();
+}
+
+async function runCmd(rawOriginal){
+if(cmdBusy)return;
+var raw=(rawOriginal||'').trim();
+cmdPrint(CMD_PROMPT+(raw?' '+rawOriginal.trim():'' ));
+if(!raw){cmdInput.focus();return;}
+if(!cmdHistory.length||cmdHistory[cmdHistory.length-1]!==raw)cmdHistory.push(raw);
+cmdHistIdx=cmdHistory.length;
+playSound(1700);
+
+var lower=raw.toLowerCase().replace(/\s+/g,' ');
+var parts=lower.split(' ');
+var first=parts[0];
+
+if(lower==='cls'||lower==='clear'){
+cmdOutput.innerHTML='';
+cmdInput.focus();
+return;
+}
+if(first==='echo'){
+var echoText=raw.slice(4).trim();
+cmdPrint(echoText===''?'ECHO is on.':'');
+if(echoText)cmdPrint(echoText);
+cmdInput.focus();
+return;
+}
+if(first==='color'){
+var code=(parts[1]||'07').toLowerCase();
+var themes={'07':'','0a':'theme-green','0b':'theme-cyan','0c':'theme-red','0e':'theme-yellow','0f':'theme-white','a':'theme-green','f':'theme-white'};
+if(!(code in themes)){
+cmdPrint('Invalid color value. Try color 07, color 0a, color 0b, color 0c or color 0e.');
+}else{
+['theme-green','theme-cyan','theme-red','theme-yellow','theme-white'].forEach(function(c){cmdWindow.classList.remove(c);});
+var arg=raw.slice(5).trim();
+if(arg&&themes[code])cmdWindow.classList.add(themes[code]);
+if(!arg)cmdPrint('Color reset to classic.');
+else if(themes[code])cmdPrint('');
+else cmdPrint('');
+}
+cmdInput.focus();
+return;
+}
+if(first==='title'){
+var titleText=raw.slice(5).trim();
+cmdTitleText.textContent=titleText||'Command Prompt';
+cmdInput.focus();
+return;
+}
+if(first==='exit'){
+cmdPrint('Exiting...');
+cmdInput.focus();
+setTimeout(cmdCloseWindow,250);
+return;
+}
+if(lower==='date'){
+cmdPrint(new Date().toDateString());
+cmdInput.focus();
+return;
+}
+if(lower==='time'){
+cmdPrint('Current time: '+new Date().toLocaleTimeString());
+cmdInput.focus();
+return;
+}
+if(first==='ping'){
+var target='8.8.8.8';
+for(var pi=1;pi<parts.length;pi++){if(parts[pi].charAt(0)!=='-'&&parts[pi]!=='4'){target=parts[pi];break;}}
+var replyIp=target==='google.com'?'142.250.72.14':(target==='one.one.one.one'?'1.1.1.1':target);
+cmdPrint('');
+cmdPrint('Pinging '+target+' with 32 bytes of data:');
+[11,12,11,13].forEach(function(ms){cmdPrint('Reply from '+replyIp+': bytes=32 time='+ms+'ms TTL=117');});
+cmdPrint('');
+cmdPrint('Ping statistics for '+replyIp+':');
+cmdPrint('    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),');
+cmdPrint('Approximate round trip times in milli-seconds:');
+cmdPrint('    Minimum = 11ms, Maximum = 13ms, Average = 11ms');
+cmdInput.focus();
+return;
+}
+
+var asyncEntry=CMD_ASYNC[lower]||(first==='dism'&&lower.indexOf('restorehealth')!==-1?CMD_ASYNC['dism /online /cleanup-image /restorehealth']:null)||(first==='sfc'?CMD_ASYNC['sfc /scannow']:null)||(first==='chkdsk'?CMD_ASYNC['chkdsk']:null);
+if(asyncEntry){
+cmdBusy=true;
+cmdInput.disabled=true;
+for(var ai=0;ai<asyncEntry.lines.length;ai++){
+if(ai>0)await cmdWait(asyncEntry.delay);
+cmdPrint(asyncEntry.lines[ai]);
+}
+cmdBusy=false;
+cmdInput.disabled=false;
+playSound(2200);
+cmdInput.focus();
+return;
+}
+
+var out=CMD[lower]||CMD[first];
+if(out){
+cmdPrintBlock(out);
+playSound(2000);
+cmdInput.focus();
+return;
+}
+
+cmdPrint("'"+raw.split(' ')[0]+"' is not recognized as an internal or external command,");
+cmdPrint('operable program or batch file.');
+var suggestion=cmdSuggest(lower);
+if(suggestion)cmdPrint('\nDid you mean: '+suggestion+'  (type help)');
+playSound(1200);
+cmdInput.focus();
+}
+
+cmdForm.addEventListener('submit',function(e){
+e.preventDefault();
+var value=cmdInput.value;
+cmdInput.value='';
+runCmd(value);
+});
+cmdInput.addEventListener('keydown',function(e){
+if(e.key==='ArrowUp'){
+e.preventDefault();
+if(!cmdHistory.length)return;
+cmdHistIdx=Math.max(0,cmdHistIdx-1);
+cmdInput.value=cmdHistory[cmdHistIdx]||'';
+setTimeout(function(){cmdInput.selectionStart=cmdInput.selectionEnd=cmdInput.value.length;},0);
+}else if(e.key==='ArrowDown'){
+e.preventDefault();
+cmdHistIdx=Math.min(cmdHistory.length,cmdHistIdx+1);
+cmdInput.value=cmdHistIdx>=cmdHistory.length?'':cmdHistory[cmdHistIdx];
+}else if(e.key==='Tab'){
+e.preventDefault();
+var current=cmdInput.value.trim().toLowerCase();
+if(!current)return;
+var matches=cmdKnownKeys().filter(function(k){return k.indexOf(current)===0;});
+if(matches.length===1){cmdInput.value=matches[0];}
+else if(matches.length>1){
+cmdPrint(CMD_PROMPT+' '+cmdInput.value);
+cmdPrint(matches.join('   '));
+}
+}
+});
+cmdWindow.addEventListener('click',function(e){
+if(e.target.closest('button'))return;
+if(window.getSelection&&String(window.getSelection()))return;
+cmdInput.focus();
+});
+cmdMinBtn.addEventListener('click',function(){
+var minimized=cmdWindow.classList.toggle('is-min');
+cmdMinBtn.textContent=minimized?'▢':'─';
+cmdMinBtn.setAttribute('aria-label',minimized?'Restore':'Minimize');
+cmdMinBtn.title=minimized?'Restore':'Minimize';
+playSound(1600);
+});
+cmdMaxBtn.addEventListener('click',function(){
+var maximized=cmdWindow.classList.toggle('is-max');
+cmdSection.classList.toggle('is-max',maximized);
+cmdMaxBtn.textContent=maximized?'❐':'□';
+cmdMaxBtn.setAttribute('aria-label',maximized?'Restore Down':'Maximize');
+cmdMaxBtn.title=maximized?'Restore Down':'Maximize';
+playSound(1800);
+});
+cmdCloseBtn.addEventListener('click',function(){cmdPrint('Exiting...');setTimeout(cmdCloseWindow,180);});
+cmdReopenBtn.addEventListener('click',cmdReopenWindow);
+
+CMD_CHIPS.forEach(function(cmdText){
+var chip=document.createElement('button');
+chip.type='button';
+chip.className='cmd-chip';
+chip.textContent=cmdText;
+chip.addEventListener('click',function(){
+playSound(1900);
+cmdInput.value='';
+runCmd(cmdText);
+});
+cmdChipsBox.appendChild(chip);
+});
+
+/* ticker: duplicate the content for a seamless loop */
 var track=document.getElementById('ticker-track');
 if(track)track.innerHTML+=track.innerHTML;
 })();
 </script>
-<script src="upgrade.js"></script>
 </body>
 </html>
